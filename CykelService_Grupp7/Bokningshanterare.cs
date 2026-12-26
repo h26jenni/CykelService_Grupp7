@@ -95,6 +95,37 @@ namespace CykelService_Grupp7
 
         }
 
+        // Söker efter lediga tider
+        public List<DateTime> SökLedigaTider(DateTime frånDatum, DateTime tillDatum, int tidsåtgång)
+        {
+            List<DateTime> ledigaTider = new List<DateTime>();
+
+            // Går igenom varje datum i perioden
+            for (DateTime dag = frånDatum.Date; dag <= tillDatum.Date; dag = dag.AddDays(1))
+            {
+                
+                // Går igenom möjliga starttider med 30 minuters intervall
+                for (DateTime starttid = dag.AddHours(8);
+                    starttid < dag.AddHours(17);
+                    starttid = starttid.AddMinutes(30))
+                {
+                    
+                    // Beräknar sluttiden utifrån tjänstens tidsåtgång
+                    DateTime sluttid = starttid.AddMinutes(tidsåtgång);
+                    
+                    // Kontrollerar att tiden är giltig och ledig
+                    if (ÄrBokningstidGiltig(starttid, sluttid) &&
+                    ÄrTidLedig(starttid, sluttid))
+                    {
+                        ledigaTider.Add(starttid);
+                    }
+                }
+            }
+
+            // Returnerar alla lediga starttider
+            return ledigaTider;
+        }
+
 
     }
 }
