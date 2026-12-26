@@ -5,17 +5,26 @@ using System.Text;
 
 namespace CykelService_Grupp7
 {
+    //Den här klassen hanterar mekanikerns inloggning och meny.
     internal class Mekanikermeny
     {
+        //Här deklareras lösenordet och de fält som mekanikermenyn behöver för att
+        //hantera bokningar, lager och service.
+
         private string Lösenord = "Cykeldäck";
         private Bokningshanterare Bokningshanterare;
         private Lagerhanterare Lagerhanterare;
         private Servicehanterare Servicehanterare;
-        public bool LoggaIn()
+
+        //Här kontrolleras om mekanikern har angett rätt lösenord.
+         public bool LoggaIn()
         {
           
             Console.WriteLine("Ange ditt lösenord");
+            //Vi läser in lösenordet som mekanikern skriver och sparar det i en variabel.
             string? angivetLösenord = Console.ReadLine();
+            //Här jämför vi det angivna lösenordet med det korrekta lösenordet.
+            //Om lösenorden är lika returneras true, annars returneras false.
             if (angivetLösenord == Lösenord)
             {
                 return true;
@@ -26,17 +35,141 @@ namespace CykelService_Grupp7
                 return false;
             }
         }
+        //Den här metoden visar mekanikerns meny och hanterar de olika menyvalen.
         public void VisaMeny()
         {
-            Console.WriteLine("Mekanikermeny");
-            Console.WriteLine("1.Visa bokningar");
-            Console.WriteLine("2.Hantera bokningar");
-            Console.WriteLine("3.Dagens bokningar");
-            Console.WriteLine("4.Avsluta service");
-            Console.WriteLine("5.Logg och historik");
-            Console.WriteLine("6.Hantera lager");
-            Console.WriteLine("7.logga ut");
+            //Den här variabeln styr om mekanikermenyn ska fortsätta visas eller avslutas.
+            bool fortsattMeny = true;
+
+            //Menyn visas upprepade gånger tills mekanikern väljer att logga ut.
+            while (fortsattMeny)
+            {
+
+
+                //Här visas de olika alternativen som mekanikern kan välja mellan.
+                Console.WriteLine("Mekanikermeny");
+                Console.WriteLine("1.Visa bokningar");
+                Console.WriteLine("2.Hantera bokningar");
+                Console.WriteLine("3.Dagens bokningar");
+                Console.WriteLine("4.Avsluta service");
+                Console.WriteLine("5.Logg och historik");
+                Console.WriteLine("6.Hantera lager");
+                Console.WriteLine("7.logga ut");
+                Console.WriteLine("Ange ditt menyval (1-7).");
+                //Här använder vi TryParse för att kontrollera om mekanikern har angett ett heltal.
+                //Om inmatningen inte kan omvandlas till ett heltal visas ett felmeddelande.
+                if (!int.TryParse(Console.ReadLine(), out int menyval))
+                {
+                    Console.WriteLine("Ogiltigt menyval. Ange en siffra mellan 1 och 7");
+                    continue;
+                }
+                //Här kontrollerar vi att mekanikern har valt ett av de sju menyalternativen.
+                //Vid ett ogiltigt val visas ett felmeddelande och mekanikern får försöka igen.
+                if (menyval > 7 || menyval < 1)
+                {
+                    Console.WriteLine("Ogiltigt menyval.Ange en siffra mellan 1 och 7");
+                    continue;
+                }
+                //Här avgörs vilken funktion som ska utföras utifrån mekanikerns menyval.
+                switch (menyval)
+                {
+
+                    case 1:
+                        VisaBokningar();
+                        break;
+
+                    case 2:
+                        HanteraBokningar();
+                        break;
+
+                    case 3:
+                        DagensBokningar();
+                        break;
+
+                    case 4:
+                        HanteraService();
+                        break;
+
+                    case 5:
+                        VisaHistorik();
+                        break;
+
+                    case 6:
+                        HanteraLager();
+                        break;
+
+                    case 7:
+                        //Om mekanikern bekräftar utloggningen avslutas mekanikermenyn.
+                        //Annars fortsätter menyn att visas.
+
+                        if (LoggaUt())
+                        {
+                            fortsattMeny = false;
+                        }
+                        break;
+
+
+
+
+
+                }
+
+
+            }
+
+
         }
 
+
+            //För att mekanikern ska kunna logga ut korrekt har vi lagt till 
+            //felhantering så att utloggning inte sker vid ogiltig inmatning.
+            public bool LoggaUt()
+        {
+            Console.WriteLine("Vill du logga ut? (J/N)");
+            Console.WriteLine("J = Ja, N = Nej");
+            string? svar = Console.ReadLine();
+            if (svar == "j" || svar == "J")
+            {
+                return true;
+            }
+            else if (svar == "n" || svar == "N")
+            {
+                return false;
+            }
+
+            else
+            {
+                Console.WriteLine("Ogiltigt svar. Ange J eller N");
+                return false;
+            }
+
+                  
+
+        }
+
+        public void VisaBokningar()
+        {
+
+        }
+        public void HanteraBokningar()
+        {
+
+        }
+        public void DagensBokningar()
+        {
+
+        }
+        public void HanteraService()
+        {
+
+        }
+        public void VisaHistorik()
+        {
+
+        }
+        public void HanteraLager()
+        {
+
+        }
     }
 }

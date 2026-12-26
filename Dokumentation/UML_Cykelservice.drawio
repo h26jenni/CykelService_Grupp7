@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Sida-1" id="QBp96Jy1iGBhnR3cyfSE">
-    <mxGraphModel dx="1534" dy="2476" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1483" dy="2437" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -242,7 +242,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="MtrMyRzXKRkOUKmKaQDh-83" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;strokeColor=#D5DAE1;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F7F8FA;" value="Mekanikermeny" vertex="1">
-          <mxGeometry height="260" width="247" x="619" y="-1128" as="geometry" />
+          <mxGeometry height="276" width="247" x="619" y="-1128" as="geometry" />
         </mxCell>
         <mxCell id="MtrMyRzXKRkOUKmKaQDh-84" parent="MtrMyRzXKRkOUKmKaQDh-83" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=13;fontColor=#1B1F24;" value="Lösenord: string&lt;div&gt;Bokningshanterare: Bokningshanterare&lt;/div&gt;&lt;div&gt;Lagerhanterare: Lagerhanterare&lt;/div&gt;&lt;div&gt;Servicehanterare: Servicehanterare&lt;/div&gt;" vertex="1">
           <mxGeometry height="74" width="247" y="26" as="geometry" />
@@ -250,8 +250,8 @@
         <mxCell id="MtrMyRzXKRkOUKmKaQDh-85" parent="MtrMyRzXKRkOUKmKaQDh-83" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
           <mxGeometry height="8" width="247" y="100" as="geometry" />
         </mxCell>
-        <mxCell id="MtrMyRzXKRkOUKmKaQDh-86" parent="MtrMyRzXKRkOUKmKaQDh-83" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=13;fontColor=#1B1F24;" value="LoggaIn(): bool&lt;div&gt;VisaMeny()&lt;/div&gt;&lt;div&gt;VisaBokningar()&lt;/div&gt;&lt;div&gt;HanteraBokningar()&lt;/div&gt;&lt;div&gt;DagensBokningar()&lt;/div&gt;&lt;div&gt;HanteraLager()&lt;/div&gt;&lt;div&gt;HanteraService()&lt;/div&gt;&lt;div&gt;VisaHistorik()&lt;/div&gt;&lt;div&gt;VisaStatisk()&lt;/div&gt;&lt;div&gt;LoggaUt()&lt;/div&gt;" vertex="1">
-          <mxGeometry height="152" width="247" y="108" as="geometry" />
+        <mxCell id="MtrMyRzXKRkOUKmKaQDh-86" parent="MtrMyRzXKRkOUKmKaQDh-83" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=13;fontColor=#1B1F24;" value="LoggaIn(): bool&lt;div&gt;VisaMeny()&lt;/div&gt;&lt;div&gt;VisaBokningar()&lt;/div&gt;&lt;div&gt;HanteraBokningar()&lt;/div&gt;&lt;div&gt;DagensBokningar()&lt;/div&gt;&lt;div&gt;HanteraLager()&lt;/div&gt;&lt;div&gt;HanteraService()&lt;/div&gt;&lt;div&gt;VisaHistorik()&lt;/div&gt;&lt;div&gt;VisaStatisk()&lt;/div&gt;&lt;div&gt;LoggaUt():bool&lt;/div&gt;" vertex="1">
+          <mxGeometry height="168" width="247" y="108" as="geometry" />
         </mxCell>
         <mxCell id="MtrMyRzXKRkOUKmKaQDh-96" edge="1" parent="1" source="MtrMyRzXKRkOUKmKaQDh-87" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidEdgeSpacing=14;exitX=0.25;exitY=1;exitDx=0;exitDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=none;endFill=0;endSize=7;dashed=1;">
           <mxGeometry relative="1" as="geometry">
