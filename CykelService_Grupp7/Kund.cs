@@ -4,6 +4,8 @@ using System.Text;
 
 namespace CykelService_Grupp7
 {
+    
+    // Kunden och kundens kontaktuppgifter
     internal class Kund
     {
         public string Förnamn { get; set; } = "";
