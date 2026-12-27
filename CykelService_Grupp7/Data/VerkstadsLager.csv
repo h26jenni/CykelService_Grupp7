@@ -1,0 +1,22 @@
+Artikelnummer;Benämning;Typ;Enhet;Pris;Saldo;Tid
+1001;Innerslang 28 tum (700x28-35C);Del;st;129;20;
+1002;Innerslang 26 tum;Del;st;119;15;
+1003;Däck 28 tum (700x35C);Del;st;449;6;
+1004;Däck 26 tum MTB (26x2.1);Del;st;499;4;
+1005;Kedja 9-växlad;Del;st;349;8;
+1006;Kassett 9-växlad 11-34;Del;st;599;2;
+1007;Växelvajer;Del;st;79;25;
+1008;Bromsvajer;Del;st;79;20;
+1009;Vajerhylsa;Del;m;39;30;
+1010;Bromsbelägg skivbroms;Del;par;249;10;
+1011;Bromsklossar fälgbroms;Del;par;149;12;
+1012;Bromsskiva 160 mm;Del;st;299;4;
+1013;Fälgband 28 tum;Del;st;59;10;
+1014;Eker;Del;st;15;100;
+1015;Handtag;Del;par;199;5;
+2001;BasService;Tjänst;st;600;0;30
+2002;StandardService;Tjänst;st;1400;0;60
+2003;PremiumService;Tjänst;st;2000;0;90
+2004;ElcykelUppdatering;Tjänst;st;500;0;30
+2005;ElcykelTillägg;Tjänst;st;200;0;15
+3001;TimPris;Arbete;tim;1000;;

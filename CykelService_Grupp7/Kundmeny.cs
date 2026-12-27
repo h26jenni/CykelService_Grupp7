@@ -6,6 +6,9 @@ namespace CykelService_Grupp7
 {
     internal class Kundmeny
     {
+        private List<Tjänst> tjänster = new List<Tjänst>();
+
+
         public void VisaMeny()
         {
             bool körProgram = true;
@@ -63,6 +66,32 @@ namespace CykelService_Grupp7
             {
                 Console.WriteLine("Ogiltigt val, försök igen.");
                 return;
+            }
+        }
+
+        public void VisaTjänster(bool ärElcykel)
+        { 
+            Console.WriteLine("Tillgängliga tjänster");
+                Console.WriteLine();
+        
+            foreach (Tjänst tjänst in tjänster)
+            {
+                if (tjänst.Namn == "Elcykeluppdatering" && !ärElcykel)
+                {
+                    continue;
+                }
+
+                double pris = tjänst.Pris;
+                if (ärElcykel && 
+                    (tjänst.Namn == "Basservice" ||
+                    tjänst.Namn == "Standardservice" ||
+                    tjänst.Namn == "Premiumservice"))
+                {
+                    pris += 200;
+                }
+
+                
+                Console.WriteLine($"{tjänst.Artikelnummer}. {tjänst.Namn} - {pris} kr - {tjänst.Tidsåtgång} min");
             }
         }
     }
