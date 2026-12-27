@@ -4,7 +4,8 @@
     {
         static void Main(string[] args)
         {
-            
+            Kundmeny kundmeny = new Kundmeny();
+            kundmeny.VisaMeny();
         }
 
     }

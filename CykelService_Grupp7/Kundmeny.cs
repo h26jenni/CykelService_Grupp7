@@ -8,6 +8,11 @@ namespace CykelService_Grupp7
     {
         private List<Tjänst> tjänster = new List<Tjänst>();
 
+        public Kundmeny()
+        {
+            Filhanterare filhanterare = new Filhanterare();
+            tjänster = filhanterare.LäsTjänster();
+        }
 
         public void VisaMeny()
         {
@@ -67,25 +72,26 @@ namespace CykelService_Grupp7
                 Console.WriteLine("Ogiltigt val, försök igen.");
                 return;
             }
+            VisaTjänster(ärElcykel);
         }
 
         public void VisaTjänster(bool ärElcykel)
         { 
             Console.WriteLine("Tillgängliga tjänster");
-                Console.WriteLine();
+            Console.WriteLine();
         
             foreach (Tjänst tjänst in tjänster)
             {
-                if (tjänst.Namn == "Elcykeluppdatering" && !ärElcykel)
+                if (tjänst.Artikelnummer == 2004 && !ärElcykel)
                 {
                     continue;
                 }
 
                 double pris = tjänst.Pris;
                 if (ärElcykel && 
-                    (tjänst.Namn == "Basservice" ||
-                    tjänst.Namn == "Standardservice" ||
-                    tjänst.Namn == "Premiumservice"))
+                    (tjänst.Artikelnummer == 2001 ||
+                    tjänst.Artikelnummer == 2002 ||
+                    tjänst.Artikelnummer == 2003))
                 {
                     pris += 200;
                 }
