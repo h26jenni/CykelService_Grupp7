@@ -146,10 +146,38 @@ namespace CykelService_Grupp7
                   
 
         }
-
+        //Metoden hämtar alla registrerade bokningar och ger mekanikern 
+        //information om kunden, cykeln, vald servicetjänst, start- och 
+        //sluttid, bokningens status samt kundens eventuella notering.
         public void VisaBokningar()
         {
-
+            //Här hämtar vi alla bokningar från listan som finns
+            //deklarerad i klassen Bokningshanterare.
+            List<Bokning> bokningar;
+            bokningar = Bokningshanterare.HämtaBokningar();
+            //Här kontrollerar vi med hjälp av en villkorssats om det finns
+            //några registrerade bokningar. Om listan är tom visas ett
+            //meddelande och mekanikern återgår till menyn.
+            if (bokningar.Count == 0)
+            {
+                Console.WriteLine("Det finns inga registrerade bokningar.");
+                return;
+            }
+            //Här går vi igenom alla registrerade bokningar och skriver ut
+            //bokningsinformation så att mekanikern får en tydlig överblick.
+            foreach (Bokning bokning in bokningar)
+            {
+                Console.WriteLine("Bokningsnummer: " + bokning.Bokningsnummer);
+                Console.WriteLine("Kund: " + bokning.Kund.Förnamn + " " + bokning.Kund.Efternamn);
+                Console.WriteLine("Telefonnummer: " + bokning.Kund.Telefonnummer);
+                Console.WriteLine("Cykel: " + bokning.Cykel.Märke + " " + bokning.Cykel.Modell);
+                Console.WriteLine("Servicetjänst: " + bokning.ValdTjänst.Namn);
+                Console.WriteLine("Starttid: " + bokning.Starttid);
+                Console.WriteLine("Sluttid: " + bokning.Sluttid);
+                Console.WriteLine("Status: " + bokning.Status);
+                Console.WriteLine("Notering: " + bokning.Notering);
+                Console.WriteLine("--------------------------------------------------------------");
+            }
         }
         public void HanteraBokningar()
         {
