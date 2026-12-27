@@ -179,9 +179,61 @@ namespace CykelService_Grupp7
                 Console.WriteLine("--------------------------------------------------------------");
             }
         }
+        //Den här metoden ger mekanikern tillgång till en undermeny
+        //där bara mekanikern kan lägga till, ändra och ta bort bokningar.
         public void HanteraBokningar()
         {
+            //Den här variabeln styr om undermenyn ska fortsätta visas eller avslutas.
+            bool fortsattUndermeny = true;
+            //Undermenyn visas upprepade gånger tills mekanikern väljer att återgå till huvudmenyn.
+            while (fortsattUndermeny)
+            {
+                //Här visas de olika alternativen för hur mekanikern kan hantera sina bokningar.
+                Console.WriteLine("Hantera bokningar");
+                Console.WriteLine("1. Lägg till bokning");
+                Console.WriteLine("2. Ändra bokning");
+                Console.WriteLine("3. Ta bort bokning");
+                Console.WriteLine("4. Återgå till mekanikermenyn");
+                Console.WriteLine("Ange ditt menyval (1-4).");
 
+                //Här använder vi TryParse för att kontrollera om mekanikern har angett ett heltal.
+                //Om inmatningen inte kan omvandlas till ett heltal visas ett felmeddelande.
+                if (!int.TryParse(Console.ReadLine(), out int menyval))
+                {
+                    Console.WriteLine("Ogiltigt menyval. Ange en siffra mellan 1 och 4.");
+                    continue;
+
+                }
+                //Här kontrollerar vi att mekanikern har valt ett av de fyra undermenyalternativen.
+                //Vid ogiltigt val visas ett felmeddelande och mekanikern får försöka igen.
+                if (menyval > 4 || menyval < 1)
+                {
+
+                    Console.WriteLine("Ogiltigt menyval. Ange en siffra mellan 1 och 4.");
+                    continue;
+                }
+                //Här avgörs vilken funktion som ska utföras utifrån mekanikerns menyval.
+                switch (menyval)
+                {
+                    case 1:
+                        break;
+
+                    case 2:
+                        break;
+
+                    case 3:
+                        break;
+
+                    //Undermenyn avslutas när mekanikern väljer alternativ 4.
+                    case 4:
+                        fortsattUndermeny = false;
+
+                        break;
+
+                }
+            
+        
+            }
         }
         public void DagensBokningar()
         {
