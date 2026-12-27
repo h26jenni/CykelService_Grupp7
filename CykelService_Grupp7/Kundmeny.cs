@@ -72,14 +72,51 @@ namespace CykelService_Grupp7
                 Console.WriteLine("Ogiltigt val, försök igen.");
                 return;
             }
-            VisaTjänster(ärElcykel);
+
+            Tjänst valdTjänst;
+
+            while (true)
+            {
+
+                List<Tjänst> tillgängligaTjänster = VisaTjänster(ärElcykel);
+
+                Console.WriteLine();
+                Console.WriteLine("0. Avbryt bokning");
+                Console.WriteLine("Ange siffran för önskad tjänst:");
+
+                if (!int.TryParse(Console.ReadLine(), out int tjänsteval))
+                {
+                    Console.WriteLine("Ogiltigt val, försök igen.");
+                    continue;
+                }
+                if (tjänsteval == 0)
+                {
+                    return;
+                }
+                if (tjänsteval < 1 || tjänsteval > tillgängligaTjänster.Count)
+                {
+                    Console.WriteLine("Ogiltigt val, försök igen.");
+                    continue;
+                }
+
+                valdTjänst = tillgängligaTjänster[tjänsteval - 1];
+                break;
+            }
+                Console.WriteLine($"Du har valt {valdTjänst.Namn}");
+                Console.WriteLine($"Tidsåtgång: {valdTjänst.Tidsåtgång} minuter");
+           
         }
 
-        public void VisaTjänster(bool ärElcykel)
-        { 
+        public List<Tjänst> VisaTjänster(bool ärElcykel)
+        {
+            List<Tjänst> tillgängligaTjänster = new List<Tjänst>();
+
             Console.WriteLine("Tillgängliga tjänster");
             Console.WriteLine();
-        
+
+            int menynummer = 1;
+
+
             foreach (Tjänst tjänst in tjänster)
             {
                 if (tjänst.Artikelnummer == 2004 && !ärElcykel)
@@ -95,10 +132,15 @@ namespace CykelService_Grupp7
                 {
                     pris += 200;
                 }
-
                 
-                Console.WriteLine($"{tjänst.Artikelnummer}. {tjänst.Namn} - {pris} kr - {tjänst.Tidsåtgång} min");
+                Console.WriteLine($"{menynummer}. {tjänst.Namn} - {pris} kr - {tjänst.Tidsåtgång} min");
+
+                menynummer++;
+
+                tillgängligaTjänster.Add(tjänst);
             }
+
+            return tillgängligaTjänster;
         }
     }
 }
