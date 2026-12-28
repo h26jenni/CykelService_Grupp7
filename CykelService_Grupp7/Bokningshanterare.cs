@@ -34,9 +34,11 @@ namespace CykelService_Grupp7
 
             //Här går vi igenom listan med registrerade bokningar.
             //Vi jämför bokningsnumren för att hitta den bokning som mekanikern vill ändra.
+            //Vi kontrollerar bokningens status så att vi inte ändrar 
+            //en bokning som redan är avslutad eller avbokad.
             foreach (Bokning bokning in bokningar)
             {
-                if (bokning.Bokningsnummer == bokningsnummer)
+                if (bokning.Bokningsnummer == bokningsnummer && bokning.Status == Bokningsstatus.Bokad)
                 {
                     //Vi beräknar den nya sluttiden utifrån den nya starttiden.
                     //Vi lägger till den valda servicetjänstens tidsåtgång i minuter.
@@ -76,8 +78,37 @@ namespace CykelService_Grupp7
                     }
                 }
             }
-            //Vi returnerar false om bokningsnumret inte hittas eller
-            //om den nya bokningstiden inte följer verkstadens bokningsregler.
+            //Vi returnerar false om bokningsnumret inte hittas, om bokningen inte har statusen Bokad
+            //eller om den nya bokningstiden inte följer verkstadens bokningsregler.
+            //Den nya tiden måste vara ledig och inte överlappa en annan befintlig bokning.
+            return false;
+        }
+        //Mekanikern kan ta bort en befintlig bokning genom att bokningen identifieras med 
+        //hjälp av sitt bokningsnummer. Endast bokningar med statusen Bokad får tas bort,
+        //eftersom genomförda servicar ska sparas för att kunna visas i servicehistoriken.
+        public bool TaBortBokning(int bokningsnummer)
+        {
+            //Här går vi igenom listan med registrerade bokningar.
+            //Vi jämför bokningsnumren för att hitta den bokning som mekanikern vill ta bort.
+            //Vi kontrollerar även bokningens status så att vi inte tar bort en
+            //bokning som redan är avslutad eller avbokad.
+            foreach (Bokning bokning in bokningar)
+            {
+                if (bokning.Bokningsnummer == bokningsnummer && bokning.Status == Bokningsstatus.Bokad)
+                {
+                    //Bokningens status ändras till Avbokad och bokningen tas bort från listan så att tiden 
+                    //blir tillgänglig igen.
+                    //Vi returnerar true för att bekräfta att bokningen är borttagen.
+                    bokning.Status = Bokningsstatus.Avbokad;
+                    bokningar.Remove(bokning);
+                    return true;
+                }
+            }
+            //Vi returnerar false om bokningsnumret inte hittas eller om bokningen
+            //inte har statusen Bokad. Detta för att vi ska kunna veta med säkerhet att 
+            //endast befintliga bokningar som ännu inte har avslutats
+            //eller avbokats kan tas bort från listan.
+
             return false;
         }
         

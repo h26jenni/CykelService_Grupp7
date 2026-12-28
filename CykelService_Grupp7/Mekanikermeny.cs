@@ -167,16 +167,7 @@ namespace CykelService_Grupp7
             //bokningsinformation så att mekanikern får en tydlig överblick.
             foreach (Bokning bokning in bokningar)
             {
-                Console.WriteLine("Bokningsnummer: " + bokning.Bokningsnummer);
-                Console.WriteLine("Kund: " + bokning.Kund.Förnamn + " " + bokning.Kund.Efternamn);
-                Console.WriteLine("Telefonnummer: " + bokning.Kund.Telefonnummer);
-                Console.WriteLine("Cykel: " + bokning.Cykel.Märke + " " + bokning.Cykel.Modell);
-                Console.WriteLine("Servicetjänst: " + bokning.ValdTjänst.Namn);
-                Console.WriteLine("Starttid: " + bokning.Starttid);
-                Console.WriteLine("Sluttid: " + bokning.Sluttid);
-                Console.WriteLine("Status: " + bokning.Status);
-                Console.WriteLine("Notering: " + bokning.Notering);
-                Console.WriteLine("--------------------------------------------------------------");
+                SkrivUtBokning(bokning);
             }
         }
         //Den här metoden ger mekanikern tillgång till en undermeny
@@ -237,7 +228,30 @@ namespace CykelService_Grupp7
         }
         public void DagensBokningar()
         {
+            List<Bokning> bokningar;
+            bokningar = Bokningshanterare.HämtaBokningar();
+            foreach (Bokning bokning in bokningar)
+            {
+                if (bokning.Starttid.Date == DateTime.Today)
+                {
+                    SkrivUtBokning(bokning);
+                }
+            }
 
+        }
+        private void SkrivUtBokning(Bokning bokning)
+        {
+
+            Console.WriteLine("Bokningsnummer: " + bokning.Bokningsnummer);
+            Console.WriteLine("Kund: " + bokning.Kund.Förnamn + " " + bokning.Kund.Efternamn);
+            Console.WriteLine("Telefonnummer: " + bokning.Kund.Telefonnummer);
+            Console.WriteLine("Cykel: " + bokning.Cykel.Märke + " " + bokning.Cykel.Modell);
+            Console.WriteLine("Servicetjänst: " + bokning.ValdTjänst.Namn);
+            Console.WriteLine("Starttid: " + bokning.Starttid);
+            Console.WriteLine("Sluttid: " + bokning.Sluttid);
+            Console.WriteLine("Status: " + bokning.Status);
+            Console.WriteLine("Notering: " + bokning.Notering);
+            Console.WriteLine("--------------------------------------------------------------");
         }
         public void HanteraService()
         {
