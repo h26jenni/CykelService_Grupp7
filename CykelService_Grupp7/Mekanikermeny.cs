@@ -291,19 +291,45 @@ namespace CykelService_Grupp7
 
             }
         }
+        //Mekanikern kan se dagens bokningar.
+        //Metoden hämtar registrerade bokningar och jämför deras startdatum med dagens datum. 
+        //Ett meddelande visas om det inte finns några bokningar för dagen.
         public void DagensBokningar()
         {
             List<Bokning> bokningar;
             bokningar = Bokningshanterare.HämtaBokningar();
+
+            //Här använder vi variabeln bokningHittad för att hålla reda på
+            //om någon bokning för dagens datum har hittats.
+            //Startvärdet är false eftersom vi ännu inte har kontrollerat bokningarna.
+            bool bokningHittad = false;
+
+            //Här går vi igenom alla registrerade bokningar och jämför varje boknings startdatum med dagens datum.
+            //Om datumen stämmer överens anropar vi skrivUtBokning().
+            //Variabeln bokningHittad ändras till true för att markera att en bokning har hittats.
             foreach (Bokning bokning in bokningar)
             {
+                //Här kontrollerar vi om bokning hittad fortfarande är false.
+                //Om så är fallet visas ett meddelande om att det inte finns några bokningar för dagens datum.
+                
                 if (bokning.Starttid.Date == DateTime.Today)
                 {
                     SkrivUtBokning(bokning);
+
+                    bokningHittad = true;
                 }
+            }
+            if (!bokningHittad)
+            {
+                Console.WriteLine("Det finns inga bokningar för dagens datum");
             }
 
         }
+
+        //Metoden tar emot ett bokningsobjekt som parameter och skriver ut
+        //information om bokningen.
+        //Metoden anropas från både VisaBokningar() och DagensBokningar().
+        //Genom att använda en gemensam metod undviker vi att upprepa samma kod.
         private void SkrivUtBokning(Bokning bokning)
         {
 
