@@ -10,6 +10,9 @@ namespace CykelService_Grupp7
         // Lista över registrerade bokningar
         private List<Bokning> bokningar = new List<Bokning>();
 
+        // Lista över registrerade bokningar
+        private int nästaBokningsnummer = 1;
+
         // Skapar en bokning om tiden är giltig och ledig
         public bool SkapaBokning(Bokning bokning)
         {
@@ -17,6 +20,10 @@ namespace CykelService_Grupp7
             if (ÄrBokningstidGiltig(bokning.Starttid, bokning.Sluttid) &&
                 ÄrTidLedig(bokning.Starttid, bokning.Sluttid))
             {
+                // Tilldelar bokningen ett unikt bokningsnummer
+                bokning.Bokningsnummer = nästaBokningsnummer;
+                nästaBokningsnummer++;
+
                 // Lägg till bokningen
                 bokningar.Add(bokning);
                 return true;
