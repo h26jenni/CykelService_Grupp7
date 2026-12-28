@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
@@ -17,9 +18,9 @@ namespace CykelService_Grupp7
         private Servicehanterare Servicehanterare;
 
         //Här kontrolleras om mekanikern har angett rätt lösenord.
-         public bool LoggaIn()
+        public bool LoggaIn()
         {
-          
+
             Console.WriteLine("Ange ditt lösenord");
             //Vi läser in lösenordet som mekanikern skriver och sparar det i en variabel.
             string? angivetLösenord = Console.ReadLine();
@@ -121,9 +122,9 @@ namespace CykelService_Grupp7
         }
 
 
-            //För att mekanikern ska kunna logga ut korrekt har vi lagt till 
-            //felhantering så att utloggning inte sker vid ogiltig inmatning.
-            public bool LoggaUt()
+        //För att mekanikern ska kunna logga ut korrekt har vi lagt till 
+        //felhantering så att utloggning inte sker vid ogiltig inmatning.
+        public bool LoggaUt()
         {
             Console.WriteLine("Vill du logga ut? (J/N)");
             Console.WriteLine("J = Ja, N = Nej");
@@ -143,7 +144,7 @@ namespace CykelService_Grupp7
                 return false;
             }
 
-                  
+
 
         }
         //Metoden hämtar alla registrerade bokningar och ger mekanikern 
@@ -208,11 +209,75 @@ namespace CykelService_Grupp7
                 {
                     case 1:
                         break;
-
+                     //Här ändrar mekanikern en befintlig bokning.
+                     //Bokningen identifieras genom sitt bokningsnummer och mekanikern
+                     //får ange en ny starttid.
                     case 2:
+                        Console.WriteLine("Ange bokningsnumret för bokningen som du vill ändra:");
+                        //Här använder vi Tryparse för att kontrollera  om mekanikern har angett ett heltal.
+                        //Om det angivna bokningsnumret inte kan omvandlas till ett heltal
+                        //visas ett felmeddelande och mekainkern återgår till undermenyn.
+                        if (!int.TryParse(Console.ReadLine(), out int bokningsnummer))
+                        {
+                            Console.WriteLine("Ogiltigt bokningsnummer, försök igen");
+                            continue;
+                        }
+
+                        Console.WriteLine("Ange den nya starttiden (ÅÅÅÅ-MM-DD TT:MM):");
+                        //Här använder vi TryParse för att kontrollera att den angivna starttiden
+                        //kan omvandlas till ett datum och klockslag.
+                        //Om det inte går visas ett felmeddelande och mekanikern återgår till undermenyn.
+                        if (!DateTime.TryParse(Console.ReadLine(), out DateTime nyStarttid))
+                        {
+
+                            Console.WriteLine("Starttiden du valt är ogiltig, försök igen");
+                            continue;
+
+                        }
+                        //Här gör vi ett metodanrop. Vi anropar metoden ÄndraBokning() i klassen Bokningshanterare.
+                        //Vi skickar med bokningsnumret och den nya starttiden som argument.
+                        //Ett bekräftelsemeddelande visas om returvärdet är true.
+                        //Ett felmeddelande visas om returvärdet är false.
+                        if (Bokningshanterare.ÄndraBokning(bokningsnummer, nyStarttid))
+                        {
+                            Console.WriteLine("Bokningen är ändrad");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Bokningen kunde inte ändras. Kontrollera bokningsnumret, " +
+                                "bokningens status och att den nya tiden är giltig och ledig.");
+
+                        }
+
                         break;
 
+                        //Här tar mekanikern bort en befintlig bokning.
+                        //Bokningen identifieras genom sitt bokningsnummer.
+                       
                     case 3:
+                        Console.WriteLine("Ange bokningsnumret för bokningen som du vill ta bort:");
+                        //Här använder vi TryParse för att kontrollera om mekanikern har angett ett heltal.
+                        //Om det angivna bokningsnumret inte kan omvandlas till ett heltal visas ett
+                        //felmeddelande och mekanikern återgår till undermenyn.
+                        if (!int.TryParse(Console.ReadLine(), out int bokningsnummerAttTaBort))
+                        {
+                            Console.WriteLine("Ogiltigt bokningsnummer, försök igen.");
+                            continue;
+                        }
+                        //Här gör vi ett metodanrop. Vi anropar metoden TaBortBokning() i Bokningshanterare.
+                        //Vi skickar med bokningsnumret som argument.
+                        //Ett bekräftelsemeddelande visas om returvärdet är true.
+                        //Ett felmeddelande visas om returvärdet är false.
+                        if (Bokningshanterare.TaBortBokning(bokningsnummerAttTaBort))
+                        {
+                            Console.WriteLine("Bokningen är borttagen och tiden finns nu tillgänglig igen.");
+
+                        }
+                        else
+                        {
+                            Console.WriteLine("Bokningen kunde inte tas bort. Kontrollera bokningsnumret och bokningens status");
+                        }
+
                         break;
 
                     //Undermenyn avslutas när mekanikern väljer alternativ 4.
@@ -222,8 +287,8 @@ namespace CykelService_Grupp7
                         break;
 
                 }
-            
-        
+
+
             }
         }
         public void DagensBokningar()
