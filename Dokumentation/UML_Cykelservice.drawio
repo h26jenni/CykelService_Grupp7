@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Sida-1" id="QBp96Jy1iGBhnR3cyfSE">
-    <mxGraphModel dx="1483" dy="2437" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1031" dy="2344" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -121,21 +121,23 @@
         <mxCell id="MtrMyRzXKRkOUKmKaQDh-111" edge="1" parent="1" source="MtrMyRzXKRkOUKmKaQDh-54" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidEdgeSpacing=14;libavoidRouting=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=none;endFill=0;endSize=7;" target="MtrMyRzXKRkOUKmKaQDh-16">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="305" y="-47" />
+              <mxPoint x="217" y="-408" />
+              <mxPoint x="281" y="-408" />
+              <mxPoint x="281" y="-47" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="MtrMyRzXKRkOUKmKaQDh-54" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;strokeColor=#D5DAE1;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F7F8FA;" value="Bokningshanterare" vertex="1">
-          <mxGeometry height="237" width="160" x="265" y="-779" as="geometry" />
+          <mxGeometry height="234" width="208" x="165" y="-782" as="geometry" />
         </mxCell>
         <mxCell id="MtrMyRzXKRkOUKmKaQDh-55" parent="MtrMyRzXKRkOUKmKaQDh-54" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=13;fontColor=#1B1F24;" value="-Bokningar:List&amp;lt;Bokning&amp;gt;" vertex="1">
-          <mxGeometry height="70" width="160" y="26" as="geometry" />
+          <mxGeometry height="70" width="208" y="26" as="geometry" />
         </mxCell>
         <mxCell id="MtrMyRzXKRkOUKmKaQDh-56" parent="MtrMyRzXKRkOUKmKaQDh-54" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
-          <mxGeometry height="8" width="160" y="96" as="geometry" />
+          <mxGeometry height="8" width="208" y="96" as="geometry" />
         </mxCell>
-        <mxCell id="MtrMyRzXKRkOUKmKaQDh-57" parent="MtrMyRzXKRkOUKmKaQDh-54" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=13;fontColor=#1B1F24;" value="SkapaBokning()&lt;div&gt;ÄnraBokning()&lt;/div&gt;&lt;div&gt;TaBortBokning()&lt;/div&gt;&lt;div&gt;ÄrTidLedig():bool&lt;/div&gt;&lt;div&gt;SökLedigaTider()&lt;/div&gt;&lt;div&gt;HämtaBokningar()&lt;/div&gt;" vertex="1">
-          <mxGeometry height="133" width="160" y="104" as="geometry" />
+        <mxCell id="MtrMyRzXKRkOUKmKaQDh-57" parent="MtrMyRzXKRkOUKmKaQDh-54" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=13;fontColor=#1B1F24;" value="SkapaBokning()&lt;div&gt;ÄndraBokning(): bool&lt;/div&gt;&lt;div&gt;TaBortBokning(): bool&lt;/div&gt;&lt;div&gt;ÄrTidLedig():bool&lt;/div&gt;&lt;div&gt;SökLedigaTider()&lt;/div&gt;&lt;div&gt;HämtaBokningar()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="208" y="104" as="geometry" />
         </mxCell>
         <mxCell id="MtrMyRzXKRkOUKmKaQDh-107" edge="1" parent="1" source="MtrMyRzXKRkOUKmKaQDh-59" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidEdgeSpacing=14;libavoidRouting=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=none;endFill=0;endSize=7;" target="MtrMyRzXKRkOUKmKaQDh-35">
           <mxGeometry relative="1" as="geometry">
@@ -210,7 +212,7 @@
         <mxCell id="MtrMyRzXKRkOUKmKaQDh-100" edge="1" parent="1" source="MtrMyRzXKRkOUKmKaQDh-79" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidEdgeSpacing=14;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=none;endFill=0;endSize=7;" target="MtrMyRzXKRkOUKmKaQDh-54">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="305" y="-914" />
+              <mxPoint x="217" y="-914" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -250,7 +252,7 @@
         <mxCell id="MtrMyRzXKRkOUKmKaQDh-85" parent="MtrMyRzXKRkOUKmKaQDh-83" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
           <mxGeometry height="8" width="247" y="100" as="geometry" />
         </mxCell>
-        <mxCell id="MtrMyRzXKRkOUKmKaQDh-86" parent="MtrMyRzXKRkOUKmKaQDh-83" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=13;fontColor=#1B1F24;" value="LoggaIn(): bool&lt;div&gt;VisaMeny()&lt;/div&gt;&lt;div&gt;VisaBokningar()&lt;/div&gt;&lt;div&gt;HanteraBokningar()&lt;/div&gt;&lt;div&gt;DagensBokningar()&lt;/div&gt;&lt;div&gt;HanteraLager()&lt;/div&gt;&lt;div&gt;HanteraService()&lt;/div&gt;&lt;div&gt;VisaHistorik()&lt;/div&gt;&lt;div&gt;VisaStatisk()&lt;/div&gt;&lt;div&gt;LoggaUt():bool&lt;/div&gt;" vertex="1">
+        <mxCell id="MtrMyRzXKRkOUKmKaQDh-86" parent="MtrMyRzXKRkOUKmKaQDh-83" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=13;fontColor=#1B1F24;" value="LoggaIn(): bool&lt;div&gt;VisaMeny()&lt;/div&gt;&lt;div&gt;VisaBokningar()&lt;/div&gt;&lt;div&gt;HanteraBokningar()&lt;/div&gt;&lt;div&gt;DagensBokningar()&lt;/div&gt;&lt;div&gt;SkrivUtBokning(bokning: Bokning)&lt;/div&gt;&lt;div&gt;HanteraLager()&lt;/div&gt;&lt;div&gt;HanteraService()&lt;/div&gt;&lt;div&gt;VisaHistorik()&lt;/div&gt;&lt;div&gt;VisaStatisk()&lt;/div&gt;&lt;div&gt;LoggaUt():bool&lt;/div&gt;" vertex="1">
           <mxGeometry height="168" width="247" y="108" as="geometry" />
         </mxCell>
         <mxCell id="MtrMyRzXKRkOUKmKaQDh-96" edge="1" parent="1" source="MtrMyRzXKRkOUKmKaQDh-87" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidEdgeSpacing=14;exitX=0.25;exitY=1;exitDx=0;exitDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=none;endFill=0;endSize=7;dashed=1;">
