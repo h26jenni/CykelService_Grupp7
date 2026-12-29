@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Text;
 
 namespace CykelService_Grupp7
@@ -13,7 +14,9 @@ namespace CykelService_Grupp7
         private Bokningshanterare Bokningshanterare;
         private Lagerhanterare Lagerhanterare;
         private Filhanterare Filhanterare;
+        private int nästaKvittonummer = 1;
         private List<Kvitto> Historik = new List<Kvitto>();
+
 
         //Metoden hämtar listan med kvitton från genomförda servicar.
         public List<Kvitto> HämtaHistorik()
@@ -41,6 +44,49 @@ namespace CykelService_Grupp7
                 
 
             
+        }
+        //Metoden skapar ett kvitto utifrån en bokning.
+        //Om ett elcykeltillägg ska debiteras finns även tillägget med på kvittot.
+        public Kvitto SkapaKvitto(Bokning bokning)
+        {
+            //Här skapar vi ett kvittoobjekt.
+            //Kvittot får bokningsnummer, datum och ett kvittonummer som
+            //räknas upp inför nästa kvitto.
+            Kvitto kvitto = new Kvitto();
+            kvitto.Bokningsnummer = bokning.Bokningsnummer;
+            kvitto.Datum = DateTime.Today;
+            kvitto.Kvittonummer = nästaKvittonummer;
+            nästaKvittonummer++;
+            //Här skapar vi en kvittorad, hämtar uppgifter från den bokade
+            //tjänsten och lägger till kvittoraden i kvittot.
+            Kvittorad kvittorad = new Kvittorad();
+            kvittorad.Artikelnummer = bokning.ValdTjänst.Artikelnummer;
+            kvittorad.Benämning = bokning.ValdTjänst.Namn;
+            kvittorad.Styckpris = bokning.ValdTjänst.Pris;
+            kvittorad.Tid = bokning.ValdTjänst.Tidsåtgång;
+            kvittorad.Antal = 1;
+            kvittorad.Typ = "Tjänst";
+            kvitto.Kvittorader.Add(kvittorad);
+            //Här kontrolleras om kunden ska debiteras ett elcykeltillägg.
+            //Om tillägget ska debiteras skapas en ny kvittorad (en tilläggsrad)
+            //som läggs till i kvittot.
+            double tillägg = BeräknaElCykeltillägg(bokning);
+            if (tillägg > 0)
+            {
+                Kvittorad tilläggsrad = new Kvittorad();
+                tilläggsrad.Benämning = "ElcykelTillägg";
+                tilläggsrad.Styckpris = tillägg;
+                tilläggsrad.Tid = 15;
+                tilläggsrad.Antal = 1;
+                tilläggsrad.Typ = "Tjänst";
+                tilläggsrad.Artikelnummer = 2005;
+                kvitto.Kvittorader.Add(tilläggsrad);
+
+            }
+
+            return kvitto;
+
+
         }
     }
     
