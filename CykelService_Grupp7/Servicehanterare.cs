@@ -213,6 +213,87 @@ namespace CykelService_Grupp7
 
 
         }
+        //Metoden kontrollerar att bokningen kan avslutas och att det 
+        //finns tillräckligt med reservdelar i lagret.
+        //Därefter uppdaterar vi lagret, ändrar bokningens status till
+        //avslutad och lägger till kvittot i servicehistoriken.
+        public bool AvslutaService(Bokning bokning, Kvitto kvitto)
+        {
+            //Här kontrollerar vi att bokningen fortfarnade är aktiv så att vi inte
+            //avslutar en service som redan är avslutad eller avbokad
+            //Vi kontrollerar att kvittot tillhör rätt bokning.
+            //Metoden avbryts om någon av kontrollerna inte godkänns.
+            if (bokning.Status != Bokningsstatus.Bokad)
+            {
+                return false;
+            }
+            if (bokning.Bokningsnummer != kvitto.Bokningsnummer)
+            {
+                return false;
+            }
+            //Här går vi igenom kvittoraderna.
+            //Vi använder en nästlad foreach-loop för att jämföra artikelnumren och summera antalet av
+            //samma reservdel, eftersom samma reservdel kan förekomma på flera kvittorader.
+            //På så sätt får vi fram det sammanlagda antalet som behövs av reservdelen.
+
+            foreach (Kvittorad kvittorad in kvitto.Kvittorader)
+            {
+                if (kvittorad.Typ == "Del")
+                {
+                    double sammanlagtAntal = 0;
+                    foreach (Kvittorad annanKvittorad in kvitto.Kvittorader)
+                    {
+                        if (kvittorad.Artikelnummer == annanKvittorad.Artikelnummer)
+                        {
+                            sammanlagtAntal = sammanlagtAntal + annanKvittorad.Antal;
+                        }
+                    }
+
+                    //Här kontrollerar vi att det finns tillräckligt med reservdelar i lagret.
+                    //Vi vill vara säkra på att alla reservdelar som behövs finns i lagret
+                    //innan vi börjar minska på lagersaldot.
+                    //Metoden avbryts om det saknas reservdelar.
+                    if (!Lagerhanterare.FinnsTillräckligtSaldo(kvittorad.Artikelnummer, sammanlagtAntal))
+                    {
+                        return false;
+                    }
+
+                }
+
+            }
+            //När vi har kontrollerat att alla reservdelar finns i lagret
+            //går vi igenom kvittoraderna igen.
+            //Vi drar av de reservdelar som använts vid servicen från lagersaldot.
+            //Om lagersaldot inte kan uppdateras avbryts metoden.
+            foreach (Kvittorad kvittorad in kvitto.Kvittorader)
+            {
+                if (kvittorad.Typ == "Del")
+                {
+                    if (!Lagerhanterare.MinskaSaldo(kvittorad.Artikelnummer, kvittorad.Antal))
+                    {
+                        return false;
+                    }
+                }
+                else if (kvittorad.Typ == "Tjänst")
+                {
+
+                }
+
+
+            }
+            //Här ändrar vi bokningens status till Avslutad för att visa att 
+            //servicen är färdig.
+            //Vi lägger till kvittot i servicehistoriken för att senare kunna 
+            //söka efter utförda servicetillfällen.
+            //Vi returnerar true för att visa att metoden har genomförts.
+            bokning.Status = Bokningsstatus.Avslutad;
+            Historik.Add(kvitto);
+            return true;
+
+        }
+
+
     }
+
 
 }
