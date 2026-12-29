@@ -132,6 +132,36 @@ namespace CykelService_Grupp7
             return true;
 
         }
+        //Metoden kontrollerar att den valda artikeln finns och är en tjänst.
+        //Vi skapar en kvittorad för tjänsten (en tjänsterad) 
+        //samt lägger till tjänsteraden i kvittot.
+        public bool LäggTillTjänst(Kvitto kvitto, int artikelnummer)
+        {
+            //Här hämtar vi lagerartikeln genom klassen Lagerhanterare utifrån artikelnumret.
+            //Vi kontrollerar att artikeln finns och är en tjänst.
+            //Metoden avbryts om någon av kontrollerna inte godkänns.
+            Lagerartikel? artikel = Lagerhanterare.HittaArtikel(artikelnummer);
+            if (artikel == null || artikel.Typ != "Tjänst")
+            {
+                return false;
+
+            }
+            //Vi skapar en kvittorad för tjänsten.
+            //Vi hämtar uppgifter från lagerartikeln och tilldelar kvittoradens egenskaper värden
+            //samt lägger till tjänsteraden i kvittot.
+            Kvittorad tjänsterad = new Kvittorad();
+            tjänsterad.Artikelnummer = artikel.Artikelnummer;
+            tjänsterad.Benämning = artikel.Benämning;
+            tjänsterad.Styckpris = artikel.Pris;
+            tjänsterad.Antal = 1;
+            tjänsterad.Typ = artikel.Typ;
+            tjänsterad.Tid = artikel.Tid;
+            kvitto.Kvittorader.Add(tjänsterad);
+            return true;
+
+
+
+        }
     }
 
 }
