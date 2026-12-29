@@ -141,6 +141,30 @@ namespace CykelService_Grupp7
             return true;
         }
 
+        // Hämtar bokningar för morgondagens datum
+        public List<Bokning> HämtaMorgondagensBokningar()
+        {
+            List<Bokning> morgondagensBokningar = new List<Bokning>();
+
+            DateTime imorgon = DateTime.Today.AddDays(1);
+
+            // Går igenom samtliga registrerade bokningar
+            foreach (Bokning bokning in bokningar)
+            {
+                // Filtrerar fram morgondagens bokningar och bortser från avbokade
+                if (bokning.Starttid.Date == imorgon &&
+                    bokning.Status != Bokningsstatus.Avbokad)
+                {
+                    morgondagensBokningar.Add(bokning);
+                }
+            }
+
+            // Sorterar bokningarna efter starttid
+            morgondagensBokningar.Sort((a, b) => a.Starttid.CompareTo(b.Starttid));
+
+            return morgondagensBokningar;
+        }
+
         // Kontrollerar att bokningstiden följer verkstadens bokningsregler
         public bool ÄrBokningstidGiltig(DateTime starttid, DateTime sluttid)
         {

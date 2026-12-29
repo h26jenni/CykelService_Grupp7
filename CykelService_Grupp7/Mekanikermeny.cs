@@ -52,23 +52,24 @@ namespace CykelService_Grupp7
                 Console.WriteLine("1.Visa bokningar");
                 Console.WriteLine("2.Hantera bokningar");
                 Console.WriteLine("3.Dagens bokningar");
-                Console.WriteLine("4.Avsluta service");
-                Console.WriteLine("5.Logg och historik");
-                Console.WriteLine("6.Hantera lager");
-                Console.WriteLine("7.logga ut");
-                Console.WriteLine("Ange ditt menyval (1-7).");
+                Console.WriteLine("4.Morgondagens bokningar");
+                Console.WriteLine("5.Avsluta service");
+                Console.WriteLine("6.Logg och historik");
+                Console.WriteLine("7.Hantera lager");
+                Console.WriteLine("8.logga ut");
+                Console.WriteLine("Ange ditt menyval (1-8).");
                 //Här använder vi TryParse för att kontrollera om mekanikern har angett ett heltal.
                 //Om inmatningen inte kan omvandlas till ett heltal visas ett felmeddelande.
                 if (!int.TryParse(Console.ReadLine(), out int menyval))
                 {
-                    Console.WriteLine("Ogiltigt menyval. Ange en siffra mellan 1 och 7");
+                    Console.WriteLine("Ogiltigt menyval. Ange en siffra mellan 1 och 8");
                     continue;
                 }
-                //Här kontrollerar vi att mekanikern har valt ett av de sju menyalternativen.
+                //Här kontrollerar vi att mekanikern har valt ett av de åtta menyalternativen.
                 //Vid ett ogiltigt val visas ett felmeddelande och mekanikern får försöka igen.
-                if (menyval > 7 || menyval < 1)
+                if (menyval > 8 || menyval < 1)
                 {
-                    Console.WriteLine("Ogiltigt menyval.Ange en siffra mellan 1 och 7");
+                    Console.WriteLine("Ogiltigt menyval.Ange en siffra mellan 1 och 8");
                     continue;
                 }
                 //Här avgörs vilken funktion som ska utföras utifrån mekanikerns menyval.
@@ -88,18 +89,22 @@ namespace CykelService_Grupp7
                         break;
 
                     case 4:
-                        HanteraService();
+                        MorgondagensBokningar();
                         break;
 
                     case 5:
-                        VisaHistorik();
+                        HanteraService();
                         break;
 
                     case 6:
-                        HanteraLager();
+                        VisaHistorik();
                         break;
 
                     case 7:
+                        HanteraLager();
+                        break;
+
+                    case 8:
                         //Om mekanikern bekräftar utloggningen avslutas mekanikermenyn.
                         //Annars fortsätter menyn att visas.
 
@@ -326,9 +331,31 @@ namespace CykelService_Grupp7
 
         }
 
+        // Visar morgondagens bokningar i kronologisk ordning
+        public void MorgondagensBokningar()
+        {
+            List<Bokning> bokningar = Bokningshanterare.HämtaMorgondagensBokningar();
+
+            // Kontrollerar om det finns bokningar för morgondagen
+            if (bokningar.Count == 0)
+            {
+                Console.WriteLine("Det finns inga bokningar för morgondagen.");
+                return;
+            }
+
+            Console.WriteLine("Morgondagens bokningar");
+
+            // Skriver ut information om varje bokning
+            foreach (Bokning bokning in bokningar)
+            {
+                SkrivUtBokning(bokning);
+            }
+
+        }
+
         //Metoden tar emot ett bokningsobjekt som parameter och skriver ut
         //information om bokningen.
-        //Metoden anropas från både VisaBokningar() och DagensBokningar().
+        //Metoden anropas från VisaBokningar(), DagensBokningar() och MorgondagensBokningar().
         //Genom att använda en gemensam metod undviker vi att upprepa samma kod.
         private void SkrivUtBokning(Bokning bokning)
         {
