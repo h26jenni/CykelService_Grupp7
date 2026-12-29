@@ -33,7 +33,7 @@ namespace CykelService_Grupp7
             //BasService, StandardService eller PremiumService.
             //Vi jämför artikelnumret på den bokade tjänsten med artikelnumren
             //för dessa servicar för att avgöra om elcykeltillägget ska läggas till.
-            if (bokning.Cykel.ÄrElcykel && 
+            if (bokning.Cykel.ÄrElcykel &&
                 (bokning.ValdTjänst.Artikelnummer == 2001 ||
                 bokning.ValdTjänst.Artikelnummer == 2002 ||
                 bokning.ValdTjänst.Artikelnummer == 2003))
@@ -41,9 +41,9 @@ namespace CykelService_Grupp7
                 tillägg = 200;
             }
             return tillägg;
-                
 
-            
+
+
         }
         //Metoden skapar ett kvitto utifrån en bokning.
         //Om ett elcykeltillägg ska debiteras finns även tillägget med på kvittot.
@@ -88,6 +88,50 @@ namespace CykelService_Grupp7
 
 
         }
+        //Metoden kontrollerar att reservdelen finns och att lagersaldot räcker.
+        //Om kontrollerna godkänns skapas en kvittorad (en reservdelsrad) för den använda
+        //reservdelen som sedan läggs till i kvittot.
+        public bool LäggTillReservdel(Kvitto kvitto, int artikelnummer, double antal)
+        {
+            //Här hämtar vi reservdelen genom klassen Lagerhanterare utifrån artikelnumret
+            //och kontrollerar att reservdelen finns och att antalet är större än noll.
+            Lagerartikel? artikel = Lagerhanterare.HittaArtikel(artikelnummer);
+            if (artikel == null || antal <= 0)
+            {
+                return false;
+            }
+            //Här räknar vi samman antalet av samma resrevdel på kvittot
+            //för att kontrollera att lagret har det antal reservdelar som behövs för tjänsten.
+            double sammanlagtAntal = antal;
+            foreach (Kvittorad kvittorad in kvitto.Kvittorader)
+            {
+                if (kvittorad.Artikelnummer == artikelnummer)
+                {
+                    sammanlagtAntal = sammanlagtAntal + kvittorad.Antal;
+
+                }
+            }
+            //Här kontrollerar vi om lagersaldot räcker för det sammanlagda antalet reservdelar
+            //som behövs för att utföra tjänsten.
+            //Metoden avbryts om lagersaldot är otillräckligt.
+            if (!Lagerhanterare.FinnsTillräckligtSaldo(artikelnummer, sammanlagtAntal))
+            {
+                return false;
+            }
+            //Vi skapar en ny kvittorad för reservdelen.
+            //Vi hämtar uppgifter från lagerartikeln och tilldelar kvittoradens egenskaper värden
+            //samt lägger till reservdelsraden i kvittot.
+            Kvittorad reservdelsrad = new Kvittorad();
+            reservdelsrad.Artikelnummer = artikel.Artikelnummer;
+            reservdelsrad.Benämning = artikel.Benämning;
+            reservdelsrad.Styckpris = artikel.Pris;
+            reservdelsrad.Antal = antal;
+            reservdelsrad.Typ = artikel.Typ;
+            reservdelsrad.Tid = null;
+            kvitto.Kvittorader.Add(reservdelsrad);
+            return true;
+
+        }
     }
-    
+
 }
