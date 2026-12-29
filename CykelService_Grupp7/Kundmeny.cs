@@ -24,11 +24,9 @@ namespace CykelService_Grupp7
         // Visar huvudmenyn och hanterar användarens menyval
         public void VisaMeny()
         {
-            bool körProgram = true;
-
-
+            
             // Visar huvudmenyn upprepade gånger
-            while (körProgram)
+            while (true)
             {
 
                 Console.WriteLine("CYKELSERVICE");
@@ -330,21 +328,10 @@ namespace CykelService_Grupp7
         public Cykel RegistreraCykel (bool ärElcykel)
         {
             Cykel cykel = new Cykel();
+
             cykel.ÄrElcykel = ärElcykel;
-
-            // Upprepar frågan tills kunden angett cykelns märke
-            do
-            {
-                Console.WriteLine("Ange cykelns märke:");
-                cykel.Märke = Console.ReadLine() ?? "";
-            } while (string.IsNullOrWhiteSpace(cykel.Märke));
-
-            // Upprepar frågan tills kunden angett cykelns modell
-            do
-            {
-                Console.WriteLine("Ange cykelns modell:");
-                cykel.Modell = Console.ReadLine() ?? "";
-            } while (string.IsNullOrWhiteSpace(cykel.Modell));
+            cykel.Märke = LäsInText("Ange cyklens märke:");
+            cykel.Modell = LäsInText("Ange cykelns modell:");
 
             return cykel;
         }
@@ -354,28 +341,25 @@ namespace CykelService_Grupp7
         {
             Kund kund = new Kund();
 
-            // Upprepar frågan tills kunden angett ett förnamn
-            do
-            {
-                Console.WriteLine("Ange ditt förnamn:");
-                kund.Förnamn = Console.ReadLine() ?? "";
-            } while (string.IsNullOrWhiteSpace(kund.Förnamn));
-
-            // Upprepar frågan tills kunden angett ett efternamn
-            do
-            {
-                Console.WriteLine("Ange ditt efternamn:");
-                kund.Efternamn = Console.ReadLine() ?? "";
-            } while (string.IsNullOrWhiteSpace(kund.Efternamn));
-
-            // Upprepar frågan tills kunden angett ett telfonnummer
-            do
-            {
-                Console.WriteLine("Ange ditt telefonnumer:");
-                kund.Telefonnummer = Console.ReadLine() ?? "";
-            } while (string.IsNullOrWhiteSpace(kund.Telefonnummer));
+            kund.Förnamn = LäsInText("Ange ditt förnamn:");
+            kund.Efternamn = LäsInText("Ange ditt efternamn:");
+            kund.Telefonnummer = LäsInText("Ange ditt telefonnummer:");
 
             return kund;
+        }
+
+        // Upprepar frågan tills användaren angett ett värde
+        private string LäsInText(string fråga)
+        {
+            string svar;
+
+            do
+            {
+                Console.WriteLine(fråga);
+                svar = Console.ReadLine() ?? "";
+            } while (string.IsNullOrWhiteSpace(svar));
+
+            return svar;
         }
 
 

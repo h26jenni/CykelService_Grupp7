@@ -18,7 +18,7 @@ namespace CykelService_Grupp7
             lagerartiklar = filhanterare.LäsLager();
         }
 
-
+        // Returnerar samtliga lagerartiklar
         public List<Lagerartikel> HämtaLagerartiklar()
         {
             return lagerartiklar;
@@ -158,14 +158,8 @@ namespace CykelService_Grupp7
                 return false;
             }
 
-            // Kontrollerar att lagersaldot räcker
-            if (artikel.Saldo < antal)
-            {
-                return false;
-            }
-
-            // Tillräckligt lagersaldo finns
-            return true;
+            // Returnerar true om lagersaldot räcker
+            return artikel.Saldo >= antal;
         }
         
         // Minskar lagersaldot när en reservdel har använts

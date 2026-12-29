@@ -10,7 +10,7 @@ namespace CykelService_Grupp7
         // Lista över registrerade bokningar
         private List<Bokning> bokningar = new List<Bokning>();
 
-        // Lista över registrerade bokningar
+        // Håller reda på nästa lediga bokningsnummer
         private int nästaBokningsnummer = 1;
 
         // Skapar en bokning om tiden är giltig och ledig
@@ -28,11 +28,11 @@ namespace CykelService_Grupp7
                 bokningar.Add(bokning);
                 return true;
             }
-            else
-            {
+
                 return false;
-            }
+            
         }
+
         //Mekanikern kan ändra tiden på en befintlig bokning genom att bokningen 
         //identifieras med hjälp av sitt bokningsnummer.
         //Den nya tiden måste vara giltig och ledig för att ändringen ska kunna genomföras.
@@ -160,7 +160,8 @@ namespace CykelService_Grupp7
             }
 
             // Sorterar bokningarna efter starttid
-            morgondagensBokningar.Sort((a, b) => a.Starttid.CompareTo(b.Starttid));
+            morgondagensBokningar.Sort((bokning1, bokning2) =>
+            bokning1.Starttid.CompareTo(bokning2.Starttid));
 
             return morgondagensBokningar;
         }
