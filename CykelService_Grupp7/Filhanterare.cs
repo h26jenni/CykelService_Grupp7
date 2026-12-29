@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.IO;
 using System.Numerics;
+using System.Text.Json;
 
 namespace CykelService_Grupp7
 {
@@ -95,6 +96,35 @@ namespace CykelService_Grupp7
 
             // Sparar samtliga rader i CSV-filen
             File.WriteAllLines("Data/VerkstadsLager.csv", rader);
+        }
+
+        // Sparar registrerade bokningar i en JSON-fil
+        public void SparaBokningar(List<Bokning> bokningar)
+        {
+            //Omvandlar bokningslistan till JSON-format
+            string json = JsonSerializer.Serialize(bokningar);
+
+            // Skriver bokningarna till filen
+            File.WriteAllText("Data/Bokningar.json", json);
+        }
+
+        // Läser in tidigare sparade bokningar
+        public List<Bokning> LäsBokningar()
+        {
+            // Returnerar en tom lista om filen inte finns
+            if (!File.Exists("Data/Bokningar.json"))
+            {
+                return new List<Bokning>();
+            }
+
+            // Läser in innehållet från JSON-filen
+            string json = File.ReadAllText("Data/Bokningar.json");
+
+            // Omvandlar JSON-texten till en lista med bokningsobjekt
+            List<Bokning> bokningar =
+                JsonSerializer.Deserialize<List<Bokning>>(json) ?? new List<Bokning>();
+
+            return bokningar;
         }
     }
 }

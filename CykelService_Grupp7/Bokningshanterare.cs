@@ -7,11 +7,29 @@ namespace CykelService_Grupp7
     // Hantering av bokningar och kontroll av lediga tider
     internal class Bokningshanterare
     {
+        // Hanterar inläsning och sparning av bokningar
+        private Filhanterare filhanterare = new Filhanterare();
+
         // Lista över registrerade bokningar
-        private List<Bokning> bokningar = new List<Bokning>();
+        private List<Bokning> bokningar;
 
         // Håller reda på nästa lediga bokningsnummer
         private int nästaBokningsnummer = 1;
+
+        // Läser in sparade bokningar när bokningshanteraren skapat
+        public Bokningshanterare()
+        {
+            bokningar = filhanterare.LäsBokningar();
+
+            // Beräknar nästa bokningsnummer utifrån sparade bokningar
+            foreach (Bokning bokning in bokningar)
+            {
+                if (bokning.Bokningsnummer >= nästaBokningsnummer)
+                {
+                    nästaBokningsnummer = bokning.Bokningsnummer + 1;
+                }
+            }
+        }
 
         // Skapar en bokning om tiden är giltig och ledig
         public bool SkapaBokning(Bokning bokning)
@@ -26,6 +44,10 @@ namespace CykelService_Grupp7
 
                 // Lägg till bokningen
                 bokningar.Add(bokning);
+
+                // Sparar den uppdaterade bokningslistan
+                filhanterare.SparaBokningar(bokningar);
+
                 return true;
             }
 
@@ -79,6 +101,9 @@ namespace CykelService_Grupp7
                         //nya bokningstiden är ledig och giltig.
                         //Vi returnerar true för att bekräfta att ändringen har genomförts.
                         bokning.Starttid = nyStarttid;
+
+                        // Sparar ändringen i JSON-filen
+                        filhanterare.SparaBokningar(bokningar);
                         return true;
 
 
@@ -108,6 +133,10 @@ namespace CykelService_Grupp7
                     //Vi returnerar true för att bekräfta att bokningen är borttagen.
                     bokning.Status = Bokningsstatus.Avbokad;
                     bokningar.Remove(bokning);
+
+                    // Sparar bokningslistan efter borttagning
+                    filhanterare.SparaBokningar(bokningar);
+
                     return true;
                 }
             }
