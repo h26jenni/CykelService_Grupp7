@@ -330,7 +330,7 @@ namespace CykelService_Grupp7
             Cykel cykel = new Cykel();
 
             cykel.ÄrElcykel = ärElcykel;
-            cykel.Märke = LäsInText("Ange cyklens märke:");
+            cykel.Märke = LäsInText("Ange cykelns märke:");
             cykel.Modell = LäsInText("Ange cykelns modell:");
 
             return cykel;

@@ -106,7 +106,7 @@ namespace CykelService_Grupp7
         {
             Lagerartikel? artikel = HittaArtikel(artikelnummer);
 
-            // Kontrollerar att artikeln finns, är en reservel och att det nya saldot inte är negativt
+            // Kontrollerar att artikeln finns, är en reservdel och att det nya saldot inte är negativt
             if (artikel == null || artikel.Typ != "Del" || nyttSaldo < 0)
             {
                 return false;
