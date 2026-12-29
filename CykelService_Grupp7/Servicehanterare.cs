@@ -29,7 +29,7 @@ namespace CykelService_Grupp7
         {
             double tillägg = 0;
 
-            //Elcykeltillägget på 200 kronor gäller bara elcyklar som bokats för
+            //Elcykeltillägget som vi hämtar från klassen Lagerhanterare gäller bara elcyklar som bokats för
             //BasService, StandardService eller PremiumService.
             //Vi jämför artikelnumret på den bokade tjänsten med artikelnumren
             //för dessa servicar för att avgöra om elcykeltillägget ska läggas till.
@@ -38,7 +38,11 @@ namespace CykelService_Grupp7
                 bokning.ValdTjänst.Artikelnummer == 2002 ||
                 bokning.ValdTjänst.Artikelnummer == 2003))
             {
-                tillägg = 200;
+                Lagerartikel? artikel = Lagerhanterare.HittaArtikel(2005);
+                if (artikel != null)
+                {
+                    tillägg = artikel.Pris;
+                }
             }
             return tillägg;
 
@@ -158,6 +162,53 @@ namespace CykelService_Grupp7
             tjänsterad.Tid = artikel.Tid;
             kvitto.Kvittorader.Add(tjänsterad);
             return true;
+
+
+
+        }
+        //Metoden kontrollerar arbetstiden och beräknar antalet påbörjade timmar.
+        //Vi hämtar timpriset från klassen Lagerhanterare och skapar en kvittorad
+        //(en arbetsrad) som läggs till i kvittot.
+        public bool LäggTillExtraArbete(Kvitto kvitto, int minuter)
+        {
+            //Här kontrollerar vi att arbetstiden är större än 0.
+            //Metoden avbryts om kontrollen inte godkänns.
+            if (minuter <= 0)
+            {
+                return false;
+            }
+            //Här omvandlar vi minuter till hela timmar och använder modulooperatorn % för att
+            //kontrollera om det finns minuter kvar. Om det finns en rest ökar antalet timmar med ett.
+            //Det betyder att kunden debiteras för varje påbörjad timme av extraarbete, även om
+            //endast en minut av den timmen har utnyttjats.
+            int timmar = minuter / 60;
+            if (minuter % 60 > 0)
+            {
+                timmar++;
+            }
+            //Här hämtar vi lagerartikeln för extraarbete genom klassen Lagerhanterare.
+            //Vi kontrollerar att artikeln finns och har rätt typ.
+            //Metoden avbryts om någon av kontrollerna inte godkänns.
+            Lagerartikel? artikel = Lagerhanterare.HittaArtikel(3001);
+            if (artikel == null || artikel.Typ != "Arbete")
+            {
+                return false;
+            }
+
+            //Här skapar vi en kvittorad för extraarbete och 
+            //tilldelar arbetsradens egenskaper värden.
+            //Vi tilldelar antalet debiterade timmar och den faktiska arbetstiden samt lägger
+            //till arbetsraden i kvittot.
+            Kvittorad arbetsrad = new Kvittorad();
+            arbetsrad.Artikelnummer = artikel.Artikelnummer;
+            arbetsrad.Benämning = artikel.Benämning;
+            arbetsrad.Styckpris = artikel.Pris;
+            arbetsrad.Antal = timmar;
+            arbetsrad.Typ = artikel.Typ;
+            arbetsrad.Tid = minuter;
+            kvitto.Kvittorader.Add(arbetsrad);
+            return true;
+
 
 
 
