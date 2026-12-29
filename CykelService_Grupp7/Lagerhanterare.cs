@@ -187,5 +187,31 @@ namespace CykelService_Grupp7
 
             return true;
         }
+
+        // Ökar antalet utförda tillfällen för en tjänst
+        public bool ÖkaAntaletUtfördaTjänster(int artikelnummer)
+        {
+            Lagerartikel? artikel = HittaArtikel(artikelnummer);
+
+            // Kontrollerar att artikeln finns och är en tjänst
+            if (artikel == null || artikel.Typ != "Tjänst" || artikelnummer == 2005)
+            {
+                return false;
+            }
+
+            // Sätter saldot till noll om det saknas
+            if (artikel.Saldo == null)
+            {
+                artikel.Saldo = 0;
+            }
+
+            // Räknar upp antalet utförda tjänster
+            artikel.Saldo++;
+
+            // Sparar det uppdaterade lagret i CSV-filen
+            filhanterare.SparaLager(lagerartiklar);
+
+            return true;
+        }
     }
 }

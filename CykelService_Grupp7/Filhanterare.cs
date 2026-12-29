@@ -126,5 +126,30 @@ namespace CykelService_Grupp7
 
             return bokningar;
         }
+
+        // Sparar kvitton från avslutade servicar
+        public void SparaHistorik(List<Kvitto> historik)
+        {
+            string json = JsonSerializer.Serialize(historik);
+
+            File.WriteAllText("Data/Servicehistorik.json", json);
+        }
+
+        // Läser in tidigare sparad servicehistorik
+        public List<Kvitto> LäsHistorik()
+        {
+            // Returnerar en tom lista om filen inte finns
+            if (!File.Exists("Data/Servicehistorik.json"))
+            {
+                return new List<Kvitto>();
+            }
+
+            string json = File.ReadAllText("Data/Servicehistorik.json");
+
+            List<Kvitto> historik =
+                JsonSerializer.Deserialize<List<Kvitto>>(json) ?? new List<Kvitto>();
+
+            return historik;
+        }
     }
 }
