@@ -52,6 +52,13 @@ namespace CykelService_Grupp7
                 }
             }
 
+            // Kontrollerar om det finns statistik att visa
+            if (statistik.Count == 0)
+            {
+                Console.WriteLine("Ingen servicestatistik finns.");
+                return;
+            }
+
             // Sorterar tjänsterna från flest till minst antal utförda tillfällen
             statistik.Sort((rad1, rad2) => rad2.Antal.CompareTo(rad1.Antal));
 
