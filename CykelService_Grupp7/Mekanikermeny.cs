@@ -64,20 +64,21 @@ namespace CykelService_Grupp7
                 Console.WriteLine("5.Avsluta service");
                 Console.WriteLine("6.Logg och historik");
                 Console.WriteLine("7.Hantera lager");
-                Console.WriteLine("8.logga ut");
-                Console.WriteLine("Ange ditt menyval (1-8).");
+                Console.WriteLine("8.Servicestatistik");
+                Console.WriteLine("9.logga ut");
+                Console.WriteLine("Ange ditt menyval (1-9).");
                 //Här använder vi TryParse för att kontrollera om mekanikern har angett ett heltal.
                 //Om inmatningen inte kan omvandlas till ett heltal visas ett felmeddelande.
                 if (!int.TryParse(Console.ReadLine(), out int menyval))
                 {
-                    Console.WriteLine("Ogiltigt menyval. Ange en siffra mellan 1 och 8");
+                    Console.WriteLine("Ogiltigt menyval. Ange en siffra mellan 1 och 9");
                     continue;
                 }
                 //Här kontrollerar vi att mekanikern har valt ett av de åtta menyalternativen.
                 //Vid ett ogiltigt val visas ett felmeddelande och mekanikern får försöka igen.
-                if (menyval > 8 || menyval < 1)
+                if (menyval > 9 || menyval < 1)
                 {
-                    Console.WriteLine("Ogiltigt menyval.Ange en siffra mellan 1 och 8");
+                    Console.WriteLine("Ogiltigt menyval.Ange en siffra mellan 1 och 9");
                     continue;
                 }
                 //Här avgörs vilken funktion som ska utföras utifrån mekanikerns menyval.
@@ -113,6 +114,10 @@ namespace CykelService_Grupp7
                         break;
 
                     case 8:
+                        VisaServicestatistik();
+                        break;
+
+                    case 9:
                         //Om mekanikern bekräftar utloggningen avslutas mekanikermenyn.
                         //Annars fortsätter menyn att visas.
 
@@ -463,15 +468,23 @@ namespace CykelService_Grupp7
                 Console.WriteLine("-----------------------------------------------------------------------\n");
 
 
-
-
-
             }
         }
+
+        // Öppnar lagermeny med programmets gemensamma lagerhanterare
         public void HanteraLager()
         {
+            Lagermeny lagermeny = new Lagermeny(Lagerhanterare);
+            lagermeny.VisaMeny();
 
+        }
 
+        // Visar statistik över utförda tjänster utifrån servicehistoriken
+        public void VisaServicestatistik()
+        {
+            List<Kvitto> historik = Servicehanterare.HämtaHistorik();
+            Servicestatistik servicestatistik = new Servicestatistik();
+            servicestatistik.VisaStatistik(historik);
         }
     }
 }
