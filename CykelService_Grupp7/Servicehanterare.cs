@@ -48,6 +48,76 @@ namespace CykelService_Grupp7
 
 
 
+
+        }
+        //Den här metoden gör det möjligt för mekanikern att söka i servicehistoriken.
+        //Mekanikern kan söka på förnamn, efternamn, telefonnummer och servicedatum.
+        //Det går att söka på en eller flera uppgifter samtidigt.
+        //Metoden returnerar en lista med matchande kvitton.
+        public List<Kvitto> SökHistorik(string förnamn, string efternamn, string telefonnummer, DateTime? servicedatum)
+        {
+            //Här skapar vi en tom lista för att samla de kvitton som matchar mekanikerns sökning.
+            //På så sätt förändrar vi inte den ursprungliga servicehistoriken.
+            List<Kvitto> sökresultat = new List<Kvitto>();
+            //Vi går igenom alla kvitton i servicehistoriken för att kontrollera vilka som 
+            //matchar mekanikerns angivna sökuppgifter.
+            foreach (Kvitto kvitto in Historik)
+            {
+                //Mekanikern ska kunna välja att söka på förnamn, efternamn, telefonnummer 
+                //eller servicedatum. Om mekanikern inte anger en sökuppgift bortser vi från det.
+                //Om mekanikern anger en sökuppgift jämför vi den med uppgiften på kvittot.
+                //Resultatet av varje kontoll blir true eller false.
+                bool förnamnMatchar;
+                if (förnamn == "" || förnamn == null)
+                {
+                    förnamnMatchar = true;
+
+                }
+                else
+                {
+                    förnamnMatchar = förnamn == kvitto.Kund.Förnamn;
+                }
+                bool efternamnMatchar;
+                if (efternamn == "" || efternamn == null)
+                {
+                    efternamnMatchar = true;
+                }
+                else
+                {
+                    efternamnMatchar = efternamn == kvitto.Kund.Efternamn;
+                }
+                bool telefonnummerMatchar;
+                if (telefonnummer == "" || telefonnummer == null)
+                {
+                    telefonnummerMatchar = true;
+                }
+                else
+                {
+                    telefonnummerMatchar = telefonnummer == kvitto.Kund.Telefonnummer;
+                }
+                //Här jämför vi endast datumen och inte klockslagen.
+                bool servicedatumMatchar;
+
+                if (servicedatum == null)
+                {
+                    servicedatumMatchar = true;
+                }
+                else
+                {
+                    servicedatumMatchar = servicedatum.Value.Date == kvitto.Datum.Date;
+
+
+                }
+                //Kvittot läggs till i resultatlistan när samtliga angivna sökuppgifter
+                //matchar uppgifterna på kvittot.
+                if (förnamnMatchar && efternamnMatchar && telefonnummerMatchar && servicedatumMatchar)
+                {
+                    sökresultat.Add(kvitto);
+                }
+            }
+            //Vi returnerar listan med matchande kvitton när samtliga kvitton i 
+            //servicehistoriken har kontrollerats.
+            return sökresultat;
         }
         //Metoden skapar ett kvitto utifrån en bokning.
         //Om ett elcykeltillägg ska debiteras finns även tillägget med på kvittot.
