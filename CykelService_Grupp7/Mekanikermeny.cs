@@ -384,6 +384,94 @@ namespace CykelService_Grupp7
         public void HanteraService()
         {
 
+            List<Bokning> bokningar = Bokningshanterare.HämtaBokningar();
+            bool bokningHittad = false;
+            foreach (Bokning bokning in bokningar)
+            {
+                if (bokning.Status == Bokningsstatus.Bokad)
+                {
+                    SkrivUtBokning(bokning);
+                    bokningHittad = true;
+
+                }
+            }
+            if (bokningHittad == false)
+            {
+                Console.WriteLine("Det finns inga bokade servicar att avsluta.");
+                return;
+            }
+            Console.WriteLine("Ange bokningsnumret för den service du vill avsluta.");
+            if (!int.TryParse(Console.ReadLine(), out int bokningsnummer))
+            {
+                Console.WriteLine("Bokningsnumret är ogiltigt");
+                return;
+
+            }
+            Bokning? valdBokning = null;
+            foreach (Bokning bokning in bokningar)
+            {
+                if (bokning.Bokningsnummer == bokningsnummer && bokning.Status == Bokningsstatus.Bokad)
+                {
+                    valdBokning = bokning;
+                    break;
+                }
+            }
+            if (valdBokning == null)
+            {
+                Console.WriteLine("Ingen aktiv bokning hittades med det angivna bokningsnumret");
+                return;
+            }
+            Kvitto kvitto;
+            kvitto = Servicehanterare.SkapaKvitto(valdBokning);
+            bool fortsattService = true;
+            while (fortsattService)
+            {
+                Console.WriteLine("--- HANTERA SERVICE ---");
+                Console.WriteLine("1. Lägg till reservdel");
+                Console.WriteLine("2. Lägg till tjänst");
+                Console.WriteLine("3. Lägg till extraarbete");
+                Console.WriteLine("4. Visa aktuellt kvitto");
+                Console.WriteLine("5. Avsluta service");
+                Console.WriteLine("6. Avbryt\n");
+                Console.WriteLine("Ange ditt menyval (1-6):");
+                if (!int.TryParse(Console.ReadLine(), out int menyval))
+                {
+                    Console.WriteLine("Menyvalet är ogiltigt");
+                    continue;
+                }
+                if (menyval < 1 || menyval > 6)
+                {
+                    Console.WriteLine("Menyvalet måste vara en siffra mellan 1 och 6.");
+                    continue;
+                }
+                switch (menyval)
+                {
+                    case 1:
+                        List<Lagerartikel> lagerartiklar = Lagerhanterare.HämtaLagerartiklar();
+                        foreach (Lagerartikel artikel in lagerartiklar)
+                        {
+                            if (artikel.Typ == "Del")
+                            {
+                                Console.WriteLine($"Artikelnummer: {artikel.Artikelnummer}");
+                                Console.WriteLine($"Benämning: {artikel.Benämning}");
+                                Console.WriteLine($"Styckpris: {artikel.Pris} kr");
+                                Console.WriteLine($"Lagersaldo: {artikel.Saldo} {artikel.Enhet}");
+
+                            }
+                        }
+                        Console.WriteLine("Ange artikelnumret på den reservdel som ska läggas till");
+                        if (!int.TryParse(Console.ReadLine(), out int artikelnummer))
+                        {
+                            Console.WriteLine("Artikelnumret är ogiltigt");
+                            continue;
+                        }
+                        break;
+
+
+                }
+
+            }
+
         }
         //Metoden gör det möjligt för mekanikern att söka i servicehistoriken.
         //Mekanikern kan själv välja vilka sökuppgifter som ska anges vilket gör det
