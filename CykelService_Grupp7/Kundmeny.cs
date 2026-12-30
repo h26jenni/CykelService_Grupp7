@@ -12,11 +12,19 @@ namespace CykelService_Grupp7
         private List<Tjänst> tjänster = new List<Tjänst>();
 
         // Hanterar bokningar och sökning efter lediga tider
-        private Bokningshanterare bokningshanterare = new Bokningshanterare();
+        private Bokningshanterare bokningshanterare;
 
-        // Läser in tjänster från CSV-filen när kundmenyn skapas
-        public Kundmeny()
+        // Ger kundmenyn tillgång till mekanikermenyn vid inloggning
+        private Mekanikermeny mekanikermeny;
+
+
+        // Läser in tjänster från CSV-filen när kundmenyn 
+        // skapas och tar emot gemensamma objekt
+        public Kundmeny(Bokningshanterare bokningshanterare, Mekanikermeny mekanikermeny)
         {
+            this.bokningshanterare = bokningshanterare;
+            this.mekanikermeny = mekanikermeny;
+           
             Filhanterare filhanterare = new Filhanterare();
             tjänster = filhanterare.LäsTjänster();
         }
@@ -45,7 +53,11 @@ namespace CykelService_Grupp7
                         break;
 
                     case "2":
-                        Console.WriteLine("Du valde mekanikerinloggning");
+                        // Visar mekanikermenyn vid godkänd inloggning
+                        if (mekanikermeny.LoggaIn())
+                        {
+                            mekanikermeny.VisaMeny(this);
+                        }
                         break;
 
                     default:

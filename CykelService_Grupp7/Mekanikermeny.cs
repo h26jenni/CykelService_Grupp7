@@ -17,6 +17,14 @@ namespace CykelService_Grupp7
         private Lagerhanterare Lagerhanterare;
         private Servicehanterare Servicehanterare;
 
+        // Tar emot programmets gemensamma hanterare
+        public Mekanikermeny(Bokningshanterare bokningshanterare, Lagerhanterare lagerhanterare, Servicehanterare servicehanterare)
+        {
+            this.Bokningshanterare = bokningshanterare;
+            this.Lagerhanterare = lagerhanterare;
+            this.Servicehanterare = servicehanterare;
+        }
+
         //Här kontrolleras om mekanikern har angett rätt lösenord.
         public bool LoggaIn()
         {
@@ -37,7 +45,7 @@ namespace CykelService_Grupp7
             }
         }
         //Den här metoden visar mekanikerns meny och hanterar de olika menyvalen.
-        public void VisaMeny()
+        public void VisaMeny(Kundmeny kundmeny)
         {
             //Den här variabeln styr om mekanikermenyn ska fortsätta visas eller avslutas.
             bool fortsattMeny = true;
@@ -81,7 +89,7 @@ namespace CykelService_Grupp7
                         break;
 
                     case 2:
-                        HanteraBokningar();
+                        HanteraBokningar(kundmeny);
                         break;
 
                     case 3:
@@ -178,7 +186,7 @@ namespace CykelService_Grupp7
         }
         //Den här metoden ger mekanikern tillgång till en undermeny
         //där bara mekanikern kan lägga till, ändra och ta bort bokningar.
-        public void HanteraBokningar()
+        public void HanteraBokningar(Kundmeny kundmeny)
         {
             //Den här variabeln styr om undermenyn ska fortsätta visas eller avslutas.
             bool fortsattUndermeny = true;
@@ -213,6 +221,8 @@ namespace CykelService_Grupp7
                 switch (menyval)
                 {
                     case 1:
+                        // Kundens bokningsprocess återanvänds
+                        kundmeny.BokaService();
                         break;
                     //Här ändrar mekanikern en befintlig bokning.
                     //Bokningen identifieras genom sitt bokningsnummer och mekanikern
