@@ -54,9 +54,18 @@ namespace CykelService_Grupp7
         public Kvitto SkapaKvitto(Bokning bokning)
         {
             //Här skapar vi ett kvittoobjekt.
+            //Vi hämtar uppgifterna för kund och cykel från bokningsobjektet och överför dem
+            //till kvittot för att bevara de ursprungliga uppgifterna i servicehistoriken,
+            //även om bokningen senare ändras.
             //Kvittot får bokningsnummer, datum och ett kvittonummer som
             //räknas upp inför nästa kvitto.
             Kvitto kvitto = new Kvitto();
+            kvitto.Kund.Förnamn = bokning.Kund.Förnamn;
+            kvitto.Kund.Efternamn = bokning.Kund.Efternamn;
+            kvitto.Kund.Telefonnummer = bokning.Kund.Telefonnummer;
+            kvitto.Cykel.Märke = bokning.Cykel.Märke;
+            kvitto.Cykel.Modell = bokning.Cykel.Modell;
+            kvitto.Cykel.ÄrElcykel = bokning.Cykel.ÄrElcykel;
             kvitto.Bokningsnummer = bokning.Bokningsnummer;
             kvitto.Datum = DateTime.Today;
             kvitto.Kvittonummer = nästaKvittonummer;

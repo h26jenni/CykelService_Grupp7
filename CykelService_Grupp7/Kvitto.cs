@@ -9,11 +9,13 @@ namespace CykelService_Grupp7
     internal class Kvitto
     {
         //Här deklarerar vi de properties som beskriver kvittots egenskaper.
-        //De innehåller information om kvittonummer, bokningsnummer, datum 
-        //och en lista med tillhörande kvittorader.
+        //De innehåller information om kvittonummer, bokningsnummer, datum, kundduppgifter
+        //cykeluppgifter och en lista med tillhörande kvittorader.
         //Vi använder get för att hämta värden och set för att tilldela värden.
         public int Kvittonummer { get; set; }
         public int Bokningsnummer { get; set; }
+        public Kund Kund { get; set; } = new Kund();
+        public Cykel Cykel { get; set; } = new Cykel();
         public DateTime Datum { get; set; }
         public List<Kvittorad> Kvittorader { get; set; } = new List<Kvittorad>();
 
