@@ -214,9 +214,9 @@ namespace CykelService_Grupp7
                 {
                     case 1:
                         break;
-                     //Här ändrar mekanikern en befintlig bokning.
-                     //Bokningen identifieras genom sitt bokningsnummer och mekanikern
-                     //får ange en ny starttid.
+                    //Här ändrar mekanikern en befintlig bokning.
+                    //Bokningen identifieras genom sitt bokningsnummer och mekanikern
+                    //får ange en ny starttid.
                     case 2:
                         Console.WriteLine("Ange bokningsnumret för bokningen som du vill ändra:");
                         //Här använder vi Tryparse för att kontrollera  om mekanikern har angett ett heltal.
@@ -256,9 +256,9 @@ namespace CykelService_Grupp7
 
                         break;
 
-                        //Här tar mekanikern bort en befintlig bokning.
-                        //Bokningen identifieras genom sitt bokningsnummer.
-                       
+                    //Här tar mekanikern bort en befintlig bokning.
+                    //Bokningen identifieras genom sitt bokningsnummer.
+
                     case 3:
                         Console.WriteLine("Ange bokningsnumret för bokningen som du vill ta bort:");
                         //Här använder vi TryParse för att kontrollera om mekanikern har angett ett heltal.
@@ -316,7 +316,7 @@ namespace CykelService_Grupp7
             {
                 //Här kontrollerar vi om bokning hittad fortfarande är false.
                 //Om så är fallet visas ett meddelande om att det inte finns några bokningar för dagens datum.
-                
+
                 if (bokning.Starttid.Date == DateTime.Today)
                 {
                     SkrivUtBokning(bokning);
@@ -375,12 +375,92 @@ namespace CykelService_Grupp7
         {
 
         }
+        //Metoden gör det möjligt för mekanikern att söka i servicehistoriken.
+        //Mekanikern kan själv välja vilka sökuppgifter som ska anges vilket gör det
+        //enkelt för mekanikern att hitta historiken.
+        //De kvitton som hittas vid sökningen visas med kunduppgifter, cykeluppgifter, 
+        //utförda tjänster, reservdelar, eventuellt extraarbete och totalsumma.
         public void VisaHistorik()
         {
+            //Här får mekanikern ange förnamn, efternamn, telefonnummer eller servicedatum.
+            //De sökuppgifter som mekanikern inte vill använda kan lämnas tomma
+            //genom att trycka på Enter.
+            Console.WriteLine("--- LOGG OCH HISTORIK ---\n");
+            Console.WriteLine("Ange de uppgifter du vill söka på.");
+            Console.WriteLine("Lämna övriga fält tomma genom att trycka enter\n");
+            Console.Write("Förnamn: ");
+            string? förnamn = Console.ReadLine();
+            Console.Write("Efternamn: ");
+            string? efternamn = Console.ReadLine();
+            Console.Write("Telefonnummer: ");
+            string? telefonnummer = Console.ReadLine();
+            Console.Write("Servicedatum (ÅÅÅÅ-MM-DD): ");
+            string? angivetDatum = Console.ReadLine();
+            //Servicedatum är en sökuppgift som mekanikern kan välja om hen vill.
+            //Om mekanikern anger ett datum kontrollerar vi att det är giltigt.
+            //Om datumet är ogiltigt visas ett felmeddelande och metoden avbryts.
+            DateTime? servicedatum = null;
+            if (angivetDatum != "" && angivetDatum != null)
+            {
+                if (DateTime.TryParse(angivetDatum, out DateTime tolkatDatum))
+                {
+                    servicedatum = tolkatDatum;
 
+                }
+                else
+                {
+                    Console.WriteLine("Datumet är ogiltigt.");
+                    return;
+                }
+
+
+            }
+            //Här hämtar vi de kvitton som stämmer överens med mekanikerns
+            //angivna sökuppgifter. Kvittona samlas i en lista.
+            //Om inga kvitton hittas visas ett meddelande och metoden avbryts.
+            List<Kvitto> sökresultat;
+            sökresultat = Servicehanterare.SökHistorik(förnamn, efternamn, telefonnummer, servicedatum);
+            if (sökresultat.Count == 0)
+            {
+                Console.WriteLine("Inga kvitton hittades.");
+                return;
+            }
+            //Här går vi igenom de kvitton som hittades vid sökningen, ett i taget.
+            //För varje kvitto skriver vi ut kvittonummer, bokningsnummer, servicedatum
+            //samt kund- och cykeluppgifter.
+            foreach (Kvitto kvitto in sökresultat)
+            {
+                Console.WriteLine($"Kvittonummer: {kvitto.Kvittonummer}");
+                Console.WriteLine($"Bokningsnummer: {kvitto.Bokningsnummer}");
+                Console.WriteLine($"Servicedatum: {kvitto.Datum:yyyy-MM-dd}");
+                Console.WriteLine($"Kund: {kvitto.Kund.Förnamn} {kvitto.Kund.Efternamn}");
+                Console.WriteLine($"Telefonnummer: {kvitto.Kund.Telefonnummer}");
+                Console.WriteLine($"Cykel: {kvitto.Cykel.Märke}, {kvitto.Cykel.Modell}\n");
+                Console.WriteLine("-- Utförda tjänster, reservdelar och extraarbete --");
+
+                //Här går vi igenom varje kvittorad för det aktuella kvittot.
+                //Vi skriver ut benämning, antal, typ, styckpris och kvittoradens summa.
+                //När alla kvittorader har skrivits ut beräknar och visar vi kvittots totalsumma.
+                foreach (Kvittorad kvittorad in kvitto.Kvittorader)
+                {
+                    Console.WriteLine($"Benämning: {kvittorad.Benämning}");
+                    Console.WriteLine($"Antal: {kvittorad.Antal}");
+                    Console.WriteLine($"Typ: {kvittorad.Typ}");
+                    Console.WriteLine($"Styckpris: {kvittorad.Styckpris} kr");
+                    Console.WriteLine($"Summa: {kvittorad.BeräknaSumma()} kr");
+                }
+                Console.WriteLine($"Totalsumma: {kvitto.BeräknaTotalsumma()} kr");
+                Console.WriteLine("-----------------------------------------------------------------------\n");
+
+
+
+
+
+            }
         }
         public void HanteraLager()
         {
+
 
         }
     }
