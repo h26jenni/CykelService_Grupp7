@@ -9,6 +9,14 @@ namespace CykelService_Grupp7
 {
     internal class Filhanterare
     {
+        // Lägger till mappen Data om den saknas
+        public Filhanterare()
+        {
+            Directory.CreateDirectory("Data");
+        }
+
+
+
         public List<Tjänst> LäsTjänster()
         {
 
@@ -114,6 +122,8 @@ namespace CykelService_Grupp7
             // Returnerar en tom lista om filen inte finns
             if (!File.Exists("Data/Bokningar.json"))
             {
+                // Filen skapas om den saknas
+                File.WriteAllText("Data/Bokningar.json", "[]");
                 return new List<Bokning>();
             }
 
@@ -138,9 +148,10 @@ namespace CykelService_Grupp7
         // Läser in tidigare sparad servicehistorik
         public List<Kvitto> LäsHistorik()
         {
-            // Returnerar en tom lista om filen inte finns
             if (!File.Exists("Data/Servicehistorik.json"))
             {
+                // Skapar filen om den saknas och returnerar en tom lista
+                File.WriteAllText("Data/Servicehistorik.json", "[]");
                 return new List<Kvitto>();
             }
 
