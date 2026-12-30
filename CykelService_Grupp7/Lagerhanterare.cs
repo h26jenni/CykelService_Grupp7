@@ -194,7 +194,7 @@ namespace CykelService_Grupp7
             Lagerartikel? artikel = HittaArtikel(artikelnummer);
 
             // Kontrollerar att artikeln finns och är en tjänst
-            if (artikel == null || artikel.Typ != "Tjänst" || artikelnummer == 2005)
+            if (artikel == null || artikel.Typ != "Tjänst")
             {
                 return false;
             }

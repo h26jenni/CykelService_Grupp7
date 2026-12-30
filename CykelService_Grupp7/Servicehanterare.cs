@@ -25,7 +25,8 @@ namespace CykelService_Grupp7
             Lagerhanterare = lagerhanterare;
             Filhanterare = filhanterare;
 
-            //Vi läser in tidigare kvitton från historikfilen
+            //Vi anropar en metod i klassen Filhanterare eftersom det är där den är deklarerad.
+            //Metoden returnerar en lista med tidigare kvitton som vi tilldelar fältet historik.
             Historik = Filhanterare.LäsHistorik();
 
             //Vi går igenom tidigare kvitton för att hitta det högsta kvittonumret.
@@ -53,7 +54,7 @@ namespace CykelService_Grupp7
         {
             double tillägg = 0;
 
-            //Elcykeltillägget som vi hämtar från klassen Lagerhanterare gäller bara elcyklar som bokats för
+            //Elcykeltillägget gäller bara elcyklar som bokats för
             //BasService, StandardService eller PremiumService.
             //Vi jämför artikelnumret på den bokade tjänsten med artikelnumren
             //för dessa servicar för att avgöra om elcykeltillägget ska läggas till.
@@ -62,6 +63,8 @@ namespace CykelService_Grupp7
                 bokning.ValdTjänst.Artikelnummer == 2002 ||
                 bokning.ValdTjänst.Artikelnummer == 2003))
             {
+                //Här anropar vi en metod i lagerhanteraren för att hitta lagerartikeln som
+                //motsvarar elcykeltillägget, så att vi kan använda artikelns aktuella pris.
                 Lagerartikel? artikel = Lagerhanterare.HittaArtikel(2005);
                 if (artikel != null)
                 {
@@ -132,8 +135,9 @@ namespace CykelService_Grupp7
 
 
                 }
-                //Kvittot läggs till i resultatlistan när samtliga angivna sökuppgifter
-                //matchar uppgifterna på kvittot.
+                //Vi anropar listans metod Add() så att kvittot läggs till i resultatlistan
+                //när samtliga angivna sökuppgifter stämmer överens 
+                //med uppgifterna på kvittot.
                 if (förnamnMatchar && efternamnMatchar && telefonnummerMatchar && servicedatumMatchar)
                 {
                     sökresultat.Add(kvitto);
@@ -174,9 +178,10 @@ namespace CykelService_Grupp7
             kvittorad.Antal = 1;
             kvittorad.Typ = "Tjänst";
             kvitto.Kvittorader.Add(kvittorad);
-            //Här kontrolleras om kunden ska debiteras ett elcykeltillägg.
+            //Här anropar vi BeräknaElCykelTillägg() för att kontrollera om kunden
+            //ska debiteras ett tillägg.
             //Om tillägget ska debiteras skapas en ny kvittorad (en tilläggsrad)
-            //som läggs till i kvittot.
+            //som läggs till i kvittot genom metodanropet Add().
             double tillägg = BeräknaElCykeltillägg(bokning);
             if (tillägg > 0)
             {
@@ -200,7 +205,8 @@ namespace CykelService_Grupp7
         //reservdelen som sedan läggs till i kvittot.
         public bool LäggTillReservdel(Kvitto kvitto, int artikelnummer, double antal)
         {
-            //Här hämtar vi reservdelen genom klassen Lagerhanterare utifrån artikelnumret
+            //Här hämtar vi reservdelen genom klassen Lagerhanterare genom att anropa metoden HittaArtikel()
+            //för att söka efter reservdelen utifrån artikelnumret.
             //och kontrollerar att reservdelen finns och att antalet är större än noll.
             Lagerartikel? artikel = Lagerhanterare.HittaArtikel(artikelnummer);
             if (artikel == null || antal <= 0)
@@ -219,15 +225,16 @@ namespace CykelService_Grupp7
                 }
             }
             //Här kontrollerar vi om lagersaldot räcker för det sammanlagda antalet reservdelar
-            //som behövs för att utföra tjänsten.
+            //som behövs för att utföra tjänsten. Vi anropar FinnsTillräckligtSaldo() för att göra kontrollen.
             //Metoden avbryts om lagersaldot är otillräckligt.
             if (!Lagerhanterare.FinnsTillräckligtSaldo(artikelnummer, sammanlagtAntal))
             {
                 return false;
             }
+
             //Vi skapar en ny kvittorad för reservdelen.
             //Vi hämtar uppgifter från lagerartikeln och tilldelar kvittoradens egenskaper värden
-            //samt lägger till reservdelsraden i kvittot.
+            //samt lägger till reservdelsraden i kvittot genom metodanropet Add().
             Kvittorad reservdelsrad = new Kvittorad();
             reservdelsrad.Artikelnummer = artikel.Artikelnummer;
             reservdelsrad.Benämning = artikel.Benämning;
@@ -244,7 +251,7 @@ namespace CykelService_Grupp7
         //samt lägger till tjänsteraden i kvittot.
         public bool LäggTillTjänst(Kvitto kvitto, int artikelnummer)
         {
-            //Här hämtar vi lagerartikeln genom klassen Lagerhanterare utifrån artikelnumret.
+            //Här anropar vi metoden HittaArtikel() genom klassen Lagerhanterare utifrån artikelnumret.
             //Vi kontrollerar att artikeln finns och är en tjänst.
             //Metoden avbryts om någon av kontrollerna inte godkänns.
             Lagerartikel? artikel = Lagerhanterare.HittaArtikel(artikelnummer);
@@ -255,7 +262,7 @@ namespace CykelService_Grupp7
             }
             //Vi skapar en kvittorad för tjänsten.
             //Vi hämtar uppgifter från lagerartikeln och tilldelar kvittoradens egenskaper värden
-            //samt lägger till tjänsteraden i kvittot.
+            //samt lägger till tjänsteraden i kvittot genom metodanropet Add().
             Kvittorad tjänsterad = new Kvittorad();
             tjänsterad.Artikelnummer = artikel.Artikelnummer;
             tjänsterad.Benämning = artikel.Benämning;
@@ -289,7 +296,9 @@ namespace CykelService_Grupp7
             {
                 timmar++;
             }
-            //Här hämtar vi lagerartikeln för extraarbete genom klassen Lagerhanterare.
+            //Här hämtar vi lagerartikeln för extraarbete genom att anropa
+            //HittaArtikel() i klassen Lagerhanterare.Syftet är att få tillgång
+            //till verkstadens aktuella timpris.
             //Vi kontrollerar att artikeln finns och har rätt typ.
             //Metoden avbryts om någon av kontrollerna inte godkänns.
             Lagerartikel? artikel = Lagerhanterare.HittaArtikel(3001);
@@ -301,7 +310,7 @@ namespace CykelService_Grupp7
             //Här skapar vi en kvittorad för extraarbete och 
             //tilldelar arbetsradens egenskaper värden.
             //Vi tilldelar antalet debiterade timmar och den faktiska arbetstiden samt lägger
-            //till arbetsraden i kvittot.
+            //till arbetsraden i kvittot genom metodanropet Add().
             Kvittorad arbetsrad = new Kvittorad();
             arbetsrad.Artikelnummer = artikel.Artikelnummer;
             arbetsrad.Benämning = artikel.Benämning;
@@ -322,7 +331,7 @@ namespace CykelService_Grupp7
         //avslutad och lägger till kvittot i servicehistoriken.
         public bool AvslutaService(Bokning bokning, Kvitto kvitto)
         {
-            //Här kontrollerar vi att bokningen fortfarnade är aktiv så att vi inte
+            //Här kontrollerar vi att bokningen fortfarande är aktiv så att vi inte
             //avslutar en service som redan är avslutad eller avbokad
             //Vi kontrollerar att kvittot tillhör rätt bokning.
             //Metoden avbryts om någon av kontrollerna inte godkänns.
@@ -352,7 +361,10 @@ namespace CykelService_Grupp7
                         }
                     }
 
-                    //Här kontrollerar vi att det finns tillräckligt med reservdelar i lagret.
+
+
+                    //Här kontrollerar vi att det finns tillräckligt med reservdelar i lagret
+                    //genom att anropa metoden FinnsTillräckligtSaldo().
                     //Vi vill vara säkra på att alla reservdelar som behövs finns i lagret
                     //innan vi börjar minska på lagersaldot.
                     //Metoden avbryts om det saknas reservdelar.
@@ -360,13 +372,27 @@ namespace CykelService_Grupp7
                     {
                         return false;
                     }
+                }
+                else if (kvittorad.Typ == "Tjänst")
+                {
 
+                    //Här anropar vi metoden HittaArtikel() för att kontrollera att tjänsten
+                    //fortfarande finns registrerad i lagret och har rätt typ, 
+                    //innan vi börjar uppdatera lagret.
+                    Lagerartikel? artikel = Lagerhanterare.HittaArtikel(kvittorad.Artikelnummer);
+                    if (artikel == null || artikel.Typ != "Tjänst")
+                    {
+                        return false;
+                    }
                 }
 
+
+
             }
-            //När vi har kontrollerat att alla reservdelar finns i lagret
+            //När vi har kontrollerat att alla reservdelar och tjänster finns i lagret
             //går vi igenom kvittoraderna igen.
-            //Vi drar av de reservdelar som använts vid servicen från lagersaldot.
+            //Vi drar av de reservdelar som använts vid servicen från lagersaldot
+            //genom att anropa metoden MinskaSaldo().
             //Om lagersaldot inte kan uppdateras avbryts metoden.
             foreach (Kvittorad kvittorad in kvitto.Kvittorader)
             {
@@ -379,18 +405,43 @@ namespace CykelService_Grupp7
                 }
                 else if (kvittorad.Typ == "Tjänst")
                 {
-
+                    //Vi anropar metoden ÖkaAntaletUtfördaTjänster() för att registrera att
+                    //tjänsten har utförts ytterligare en gång samt att metoden avbryts om 
+                    //uppdateringen inte lyckas.
+                    if (!Lagerhanterare.ÖkaAntaletUtfördaTjänster(kvittorad.Artikelnummer))
+                    {
+                        return false;
+                    }
                 }
 
 
             }
             //Här ändrar vi bokningens status till Avslutad för att visa att 
             //servicen är färdig.
-            //Vi lägger till kvittot i servicehistoriken för att senare kunna 
-            //söka efter utförda servicetillfällen.
+            //Vi lägger till kvittot i servicehistoriken genom metodanropet Add()
+            //för att senare kunna söka efter utförda servicetillfällen.
             //Vi returnerar true för att visa att metoden har genomförts.
             bokning.Status = Bokningsstatus.Avslutad;
+
             Historik.Add(kvitto);
+
+            //Här anropar vi metoden SparaHistorik() för att spara hela listan med kvitton 
+            //i historikfilen så att informationen finns kvar även efter
+            //att programmet stängts av.
+            Filhanterare.SparaHistorik(Historik);
+
+            //Vi anropar metoden HämtaBokningar() för att få tillgång till 
+            //samtliga registrerade bokningar, även bokningen vars status
+            //vi precis har ändrat till Avslutad.Syftet är att vi därefter ska kunna
+            //spara den uppdaterade bokningslistan i filen.
+            List<Bokning> bokningar;
+            bokningar = Bokningshanterare.HämtaBokningar();
+
+            //Vi anropar SparaBokningar() för att spara bokningslistan i JSON-filen.
+            Filhanterare.SparaBokningar(bokningar);
+
+
+
             return true;
 
         }
