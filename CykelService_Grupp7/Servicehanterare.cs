@@ -260,6 +260,18 @@ namespace CykelService_Grupp7
                 return false;
 
             }
+            //Här kontrollerar vi att elcykeluppdatering inte kan göras på en vanlig cykel.
+            if (artikelnummer == 2004 && !kvitto.Cykel.ÄrElcykel)
+            {
+                return false;
+            }
+            //Här kontrollerar vi att inte elcykeltillägget inte kan läggas till manuellt
+            //eftersomm att tillägget läggs till automatiskt.
+            //Syftet är att undvika dubbeldebitering.
+            if (artikelnummer == 2005)
+            {
+                return false;
+            }
             //Vi skapar en kvittorad för tjänsten.
             //Vi hämtar uppgifter från lagerartikeln och tilldelar kvittoradens egenskaper värden
             //samt lägger till tjänsteraden i kvittot genom metodanropet Add().
