@@ -13,6 +13,11 @@ namespace CykelService_Grupp7
         public Filhanterare()
         {
             Directory.CreateDirectory("Data");
+            // Återskapar lagerfil från startlager om den saknas
+            if (!File.Exists("Data/VerkstadsLager.csv"))
+            {
+                File.Copy("Data/Startlager.csv", "Data/VerkstadsLager.csv");
+            }
         }
 
 
