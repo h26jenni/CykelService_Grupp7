@@ -17,6 +17,30 @@ namespace CykelService_Grupp7
         private int nästaKvittonummer = 1;
         private List<Kvitto> Historik = new List<Kvitto>();
 
+        //Här är konstruktorn som gör att Servicehanteraren får tillgång till bokningar, lager 
+        //och filhantering.
+        public Servicehanterare(Bokningshanterare bokningshanterare, Lagerhanterare lagerhanterare, Filhanterare filhanterare)
+        {
+            Bokningshanterare = bokningshanterare;
+            Lagerhanterare = lagerhanterare;
+            Filhanterare = filhanterare;
+
+            //Vi läser in tidigare kvitton från historikfilen
+            Historik = Filhanterare.LäsHistorik();
+
+            //Vi går igenom tidigare kvitton för att hitta det högsta kvittonumret.
+            //Vi lägger till ett för att nästa kvitto ska få ett unikt nummer, 
+            //även efter att programmet har startats om.
+            foreach (Kvitto kvitto in Historik)
+            {
+                if (kvitto.Kvittonummer >= nästaKvittonummer)
+                {
+                    nästaKvittonummer = kvitto.Kvittonummer + 1;
+                }
+
+            }
+        }
+
 
         //Metoden hämtar listan med kvitton från genomförda servicar.
         public List<Kvitto> HämtaHistorik()

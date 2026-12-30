@@ -5,7 +5,7 @@ using System.Text;
 namespace CykelService_Grupp7
 {
     
-    // TJänst som verkstaden erbjuder
+    // Tjänst som verkstaden erbjuder
     internal class Tjänst
     {
         public int Artikelnummer { get; set; }
