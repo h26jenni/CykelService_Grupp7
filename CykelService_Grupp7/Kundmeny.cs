@@ -17,16 +17,17 @@ namespace CykelService_Grupp7
         // Ger kundmenyn tillgång till mekanikermenyn vid inloggning
         private Mekanikermeny mekanikermeny;
 
+        // Ger tillgång till aktuella artikelpriser i lagret
+        private Lagerhanterare lagerhanterare;
 
         // Läser in tjänster från CSV-filen när kundmenyn 
         // skapas och tar emot gemensamma objekt
-        public Kundmeny(Bokningshanterare bokningshanterare, Mekanikermeny mekanikermeny)
+        public Kundmeny(Bokningshanterare bokningshanterare, Mekanikermeny mekanikermeny, Lagerhanterare lagerhanterare)
         {
             this.bokningshanterare = bokningshanterare;
             this.mekanikermeny = mekanikermeny;
+            this.lagerhanterare = lagerhanterare;
            
-            Filhanterare filhanterare = new Filhanterare();
-            tjänster = filhanterare.LäsTjänster();
         }
 
         // Visar huvudmenyn och hanterar användarens menyval
@@ -71,6 +72,10 @@ namespace CykelService_Grupp7
         // Hanterar kundens bokningsprocess
         public void BokaService()
         {
+            // Läser in aktuella tjänster och priser inför varje bokning
+            Filhanterare filhanterare = new Filhanterare();
+            tjänster = filhanterare.LäsTjänster();
+
             Console.WriteLine("Är din cykel en elcykel?");
             Console.WriteLine("1. Ja");
             Console.WriteLine("2. Nej");
@@ -319,7 +324,7 @@ namespace CykelService_Grupp7
 
         }
 
-        // Beräknar tjänstens pris inklusive eventuellt cykeltillägg
+        // Beräknar tjänstens pris inklusive eventuellt elcykeltillägg
         private double BeräknaPris(Tjänst tjänst, bool ärElcykel)
         {
             double pris = tjänst.Pris;
@@ -330,7 +335,13 @@ namespace CykelService_Grupp7
                 tjänst.Artikelnummer == 2002 ||
                 tjänst.Artikelnummer == 2003))
             {
-                pris += 200;
+
+                Lagerartikel? tillägg = lagerhanterare.HittaArtikel(2005);
+
+                if (tillägg != null)
+                {
+                    pris += tillägg.Pris;
+                }
             }
             return pris;
         }

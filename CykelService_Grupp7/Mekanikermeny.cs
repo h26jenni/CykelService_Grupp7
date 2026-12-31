@@ -203,23 +203,24 @@ namespace CykelService_Grupp7
                 Console.WriteLine("1. Lägg till bokning");
                 Console.WriteLine("2. Ändra bokning");
                 Console.WriteLine("3. Ta bort bokning");
-                Console.WriteLine("4. Återgå till mekanikermenyn");
-                Console.WriteLine("Ange ditt menyval (1-4).");
+                Console.WriteLine("4. Sök lediga tider");
+                Console.WriteLine("5. Återgå till mekanikermenyn");
+                Console.WriteLine("Ange ditt menyval (1-5).");
 
                 //Här använder vi TryParse för att kontrollera om mekanikern har angett ett heltal.
                 //Om inmatningen inte kan omvandlas till ett heltal visas ett felmeddelande.
                 if (!int.TryParse(Console.ReadLine(), out int menyval))
                 {
-                    Console.WriteLine("Ogiltigt menyval. Ange en siffra mellan 1 och 4.");
+                    Console.WriteLine("Ogiltigt menyval. Ange en siffra mellan 1 och 5.");
                     continue;
 
                 }
                 //Här kontrollerar vi att mekanikern har valt ett av de fyra undermenyalternativen.
                 //Vid ogiltigt val visas ett felmeddelande och mekanikern får försöka igen.
-                if (menyval > 4 || menyval < 1)
+                if (menyval > 5 || menyval < 1)
                 {
 
-                    Console.WriteLine("Ogiltigt menyval. Ange en siffra mellan 1 och 4.");
+                    Console.WriteLine("Ogiltigt menyval. Ange en siffra mellan 1 och 5.");
                     continue;
                 }
                 //Här avgörs vilken funktion som ska utföras utifrån mekanikerns menyval.
@@ -300,8 +301,14 @@ namespace CykelService_Grupp7
 
                         break;
 
-                    //Undermenyn avslutas när mekanikern väljer alternativ 4.
+                        // Söker lediga tider
                     case 4:
+                        VisaLedigaTider();
+                        break;
+
+
+                    //Undermenyn avslutas när mekanikern väljer alternativ 5.
+                    case 5:
                         fortsattUndermeny = false;
 
                         break;
@@ -311,6 +318,74 @@ namespace CykelService_Grupp7
 
             }
         }
+
+        // Visar lediga bokningstider inom en vald datumperiod
+        public void VisaLedigaTider()
+        {
+            Console.WriteLine("Ange startdatum ÅÅÅÅ-MM-DD:");
+            // Kontrollerar om startdatumet är giltigt
+            if (!DateTime.TryParse(Console.ReadLine(), out DateTime frånDatum))
+            {
+                Console.WriteLine("Ogiltigt startdatum, försök igen");
+                return;
+            }
+
+            Console.WriteLine("Ange slutdatum ÅÅÅÅ-MM-DD");
+            // Kontrollerar om slutdatumet är giltigt
+            if (!DateTime.TryParse(Console.ReadLine(), out DateTime tillDatum))
+            {
+                Console.WriteLine("Ogiltigt slutdatum, försök igen");
+                return;
+            }
+
+            // Kontrollerar att startdatumet inte passerat
+            if (frånDatum.Date < DateTime.Today)
+            {
+                Console.WriteLine("Ange ett startdatum framåt i tiden");
+                return;
+            }
+
+            // Kontrollerar att slutdatum inte är före startdatum
+            if (tillDatum.Date < frånDatum.Date)
+            {
+                Console.WriteLine("Ange ett slutdatum som är samma som eller senare än startdatum");
+                return;
+            }
+
+            Console.WriteLine("Ange önskad tidsåtgång (30, 60 eller 90 minuter):");
+
+            // Kontrollerar att tidsåtgången anges som heltal
+            if (!int.TryParse(Console.ReadLine(), out int tidsåtgång))
+            {
+                Console.WriteLine("Ogiltig tidsåtgång");
+                return;
+            }
+
+            // Kontrollerar att tidsåtgången är 30, 60 eller 90 minuter
+            if (tidsåtgång != 30 && tidsåtgång != 60 && tidsåtgång!= 90)
+            {
+                Console.WriteLine("Ange en giltig tidsåtgång i minuter");
+                return;
+            }
+            
+            // Hämtar lediga tider utifrån datumperiod och tidsåtgång
+            List<DateTime> ledigaTider;
+            ledigaTider = Bokningshanterare.SökLedigaTider(frånDatum, tillDatum, tidsåtgång);
+            
+            if (ledigaTider.Count == 0)
+            {
+                Console.WriteLine("Inga lediga tider hittades inom den valda perioden");
+                return;
+            }
+
+            // Visar samtliga lediga tider
+            foreach (DateTime tid in ledigaTider)
+            {
+                Console.WriteLine($"{tid:yyyy-MM-dd HH:mm}");
+            }
+
+        }
+
         //Mekanikern kan se dagens bokningar.
         //Metoden hämtar registrerade bokningar och jämför deras startdatum med dagens datum. 
         //Ett meddelande visas om det inte finns några bokningar för dagen.
